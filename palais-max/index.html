@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PALAIS MAX — Dein Café auf der Akademiestraße, Karlsruhe</title>
+  <meta name="description" content="PALAIS MAX — Akademisch-elegantes Café in Karlsruhe. Spezialitätenkaffee, hausgemachte Kuchen und studentische Atmosphäre mitten auf der Akademiestraße 28a.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ============================================= */
+    /*  DESIGN TOKENS                                 */
+    /* ============================================= */
+    :root {
+      --bordeaux: #7B2D3B;
+      --bordeaux-deep: #5C1E2B;
+      --bordeaux-glow: #9E4152;
+      --cream: #F5F0E8;
+      --cream-warm: #EDE5D8;
+      --anthrazit: #2F2F33;
+      --anthrazit-light: #4A4A50;
+      --gold-accent: #C4956A;
+      --white: #FEFDFB;
+      --shadow-soft: 0 2px 40px rgba(47,47,51,0.06);
+      --shadow-lift: 0 8px 40px rgba(123,45,59,0.13);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --transition: 0.35s var(--ease-out);
+    }
+
+    /* ============================================= */
+    /*  RESET & BASE                                  */
+    /* ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Source Serif 4', 'Georgia', serif;
+      color: var(--anthrazit);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================= */
+    /*  PAGE-LOAD ANIMATIONS                          */
+    /* ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.03); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================= */
+    /*  NAVIGATION                                    */
+    /* ============================================= */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s, box-shadow 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 10px 0;
+      box-shadow: 0 1px 0 rgba(47,47,51,0.06);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      color: var(--bordeaux);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-brand .brand-dot {
+      width: 8px; height: 8px;
+      background: var(--bordeaux);
+      border-radius: 50%;
+    }
+    .nav-links {
+      display: none;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--anthrazit-light);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--bordeaux);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--bordeaux); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--anthrazit);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0; right: 0;
+      width: 100%; max-width: 320px;
+      height: 100vh;
+      background: var(--cream);
+      padding: 100px 40px 40px;
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-out);
+      box-shadow: -20px 0 60px rgba(0,0,0,0.1);
+      z-index: 999;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      display: block;
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 14px 0;
+      color: var(--anthrazit);
+      border-bottom: 1px solid rgba(47,47,51,0.06);
+      transition: color var(--transition), padding-left var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--bordeaux); padding-left: 8px; }
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(47,47,51,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+      z-index: 998;
+    }
+    .mobile-overlay.visible { opacity: 1; pointer-events: auto; }
+
+    /* ============================================= */
+    /*  HERO                                          */
+    /* ============================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      animation: fadeIn 1.5s var(--ease-out);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(47,47,51,0.15) 0%, rgba(47,47,51,0.55) 60%, rgba(92,30,43,0.85) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 60px 0 80px;
+      width: 100%;
+    }
+    .hero-tag {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin-bottom: 16px;
+      animation: fadeUp 0.8s 0.3s var(--ease-out) both;
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 0.95;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s 0.5s var(--ease-out) both;
+    }
+    .hero-title span {
+      color: var(--gold-accent);
+    }
+    .hero-subtitle {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+      margin-bottom: 32px;
+      font-style: italic;
+      animation: fadeUp 0.8s 0.7s var(--ease-out) both;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      background: var(--bordeaux);
+      color: var(--white);
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: var(--transition);
+      animation: fadeUp 0.8s 0.9s var(--ease-out) both;
+    }
+    .hero-btn:hover {
+      background: var(--bordeaux-glow);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(123,45,59,0.4);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: fadeIn 1s 1.5s both;
+    }
+    .hero-scroll a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .hero-scroll i {
+      animation: pulse 2s infinite;
+    }
+
+    /* ============================================= */
+    /*  STUDENT RABATT BANNER                         */
+    /* ============================================= */
+    .rabatt-banner {
+      background: linear-gradient(135deg, var(--bordeaux-deep) 0%, var(--bordeaux) 50%, var(--bordeaux-glow) 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+    }
+    .rabatt-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.015) 30px,
+        rgba(255,255,255,0.015) 60px
+      );
+    }
+    .rabatt-inner {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .rabatt-badge {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 900;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--gold-accent);
+      color: var(--bordeaux-deep);
+      padding: 5px 14px;
+      border-radius: 30px;
+    }
+    .rabatt-text {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--white);
+    }
+    .rabatt-text strong {
+      color: var(--gold-accent);
+    }
+
+    /* ============================================= */
+    /*  SECTION STYLES                                */
+    /* ============================================= */
+    section { padding: 80px 0; }
+
+    .section-label {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bordeaux);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--anthrazit);
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      max-width: 580px;
+      color: var(--anthrazit-light);
+      font-size: 1.05rem;
+      margin-bottom: 48px;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--bordeaux);
+      border-radius: 3px;
+      margin-bottom: 24px;
+    }
+
+    /* ============================================= */
+    /*  ÜBER UNS                                      */
+    /* ============================================= */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .about-img img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .about-img:hover img { transform: scale(1.04); }
+    .about-text p {
+      margin-bottom: 16px;
+      color: var(--anthrazit-light);
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--anthrazit);
+    }
+    .about-feature i {
+      color: var(--bordeaux);
+      font-size: 0.9rem;
+    }
+
+    /* ============================================= */
+    /*  WOCHENSPECIAL                                 */
+    /* ============================================= */
+    .wochenspecial {
+      background: var(--cream-warm);
+      position: relative;
+    }
+    .special-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+    .special-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+    .special-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+    .special-badge {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--bordeaux);
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 30px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .special-body {
+      padding: 24px;
+    }
+    .special-name {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    .special-desc {
+      color: var(--anthrazit-light);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .special-price {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--bordeaux);
+    }
+    .special-price .old-price {
+      text-decoration: line-through;
+      color: var(--anthrazit-light);
+      font-size: 1rem;
+      font-weight: 400;
+      margin-left: 8px;
+    }
+
+    /* ============================================= */
+    /*  KAFFEE & GETRÄNKE                             */
+    /* ============================================= */
+    .menu { background: var(--white); }
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .menu-tab {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 60px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .menu-tab.active,
+    .menu-tab:hover {
+      background: var(--bordeaux);
+      color: var(--white);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .menu-grid .menu-panel { display: none; }
+    .menu-grid .menu-panel.active { display: block; }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(47,47,51,0.06);
+      transition: var(--transition);
+    }
+    .menu-item:hover {
+      padding-left: 8px;
+    }
+    .menu-item-name {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    .menu-item-desc {
+      font-size: 0.85rem;
+      color: var(--anthrazit-light);
+      margin-top: 2px;
+    }
+    .menu-item-price {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--bordeaux);
+      white-space: nowrap;
+      margin-left: 16px;
+    }
+
+    /* ============================================= */
+    /*  SNACKS                                        */
+    /* ============================================= */
+    .snacks { background: var(--cream); }
+    .snack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .snack-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+    .snack-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lift);
+    }
+    .snack-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .snack-card:hover img { transform: scale(1.05); }
+    .snack-body {
+      padding: 20px;
+    }
+    .snack-name {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .snack-desc {
+      font-size: 0.9rem;
+      color: var(--anthrazit-light);
+      margin-bottom: 10px;
+    }
+    .snack-price {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 900;
+      color: var(--bordeaux);
+      font-size: 1.15rem;
+    }
+
+    /* ============================================= */
+    /*  STUDENTEN-ANGEBOTE                            */
+    /* ============================================= */
+    .angebote { background: var(--white); }
+    .angebot-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .angebot {
+      position: relative;
+      padding: 32px 28px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      border: 1px solid rgba(123,45,59,0.08);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+    .angebot::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--bordeaux);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s var(--ease-out);
+    }
+    .angebot:hover::before { transform: scaleY(1); }
+    .angebot:hover { box-shadow: var(--shadow-lift); }
+    .angebot-icon {
+      width: 48px; height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bordeaux);
+      color: var(--white);
+      border-radius: 12px;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .angebot h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .angebot p {
+      font-size: 0.9rem;
+      color: var(--anthrazit-light);
+    }
+    .angebot-tag {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bordeaux);
+      background: rgba(123,45,59,0.08);
+      padding: 4px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      margin-top: 12px;
+    }
+
+    /* ============================================= */
+    /*  ÖFFNUNGSZEITEN                                */
+    /* ============================================= */
+    .offnungszeiten { background: var(--anthrazit); color: var(--cream); }
+    .offnungszeiten .section-label { color: var(--gold-accent); }
+    .offnungszeiten .section-title { color: var(--white); }
+    .offnungszeiten .section-desc { color: rgba(245,240,232,0.6); }
+    .offnungszeiten .divider { background: var(--gold-accent); }
+    .zeiten-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 480px;
+    }
+    .zeit-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(245,240,232,0.08);
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 0.95rem;
+    }
+    .zeit-tag { font-weight: 500; color: rgba(245,240,232,0.7); }
+    .zeit-time { font-weight: 700; color: var(--white); }
+    .zeit-row.heute {
+      background: rgba(123,45,59,0.15);
+      margin: 0 -12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+    }
+    .zeit-row.heute .zeit-tag { color: var(--gold-accent); }
+    .zeiten-note {
+      margin-top: 32px;
+      padding: 20px;
+      background: rgba(196,149,106,0.1);
+      border: 1px solid rgba(196,149,106,0.2);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--gold-accent);
+    }
+    .zeiten-note i { margin-right: 8px; }
+
+    /* ============================================= */
+    /*  KONTAKT                                       */
+    /* ============================================= */
+    .kontakt { background: var(--cream); }
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .kontakt-info { display: flex; flex-direction: column; gap: 24px; }
+    .kontakt-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .kontakt-item-icon {
+      width: 48px; height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bordeaux);
+      color: var(--white);
+      border-radius: 12px;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .kontakt-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .kontakt-item p {
+      font-size: 0.9rem;
+      color: var(--anthrazit-light);
+    }
+    .kontakt-map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      height: 280px;
+    }
+    .kontakt-map img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* ============================================= */
+    /*  FOOTER                                        */
+    /* ============================================= */
+    .footer {
+      background: var(--anthrazit);
+      color: rgba(245,240,232,0.5);
+      padding: 48px 0 24px;
+    }
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-bottom: 32px;
+    }
+    .footer-brand {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+    .footer-brand span { color: var(--gold-accent); }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links a {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(245,240,232,0.5);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold-accent); }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social a {
+      width: 40px; height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245,240,232,0.08);
+      border-radius: 10px;
+      color: rgba(245,240,232,0.5);
+      transition: var(--transition);
+    }
+    .footer-social a:hover {
+      background: var(--bordeaux);
+      color: var(--white);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(245,240,232,0.08);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .footer-bottom a { color: var(--gold-accent); }
+    .footer-bottom a:hover { text-decoration: underline; }
+
+    /* ============================================= */
+    /*  RESPONSIVE — TABLET                           */
+    /* ============================================= */
+    @media (min-width: 640px) {
+      .snack-grid { grid-template-columns: 1fr 1fr; }
+      .angebot-cards { grid-template-columns: 1fr 1fr; }
+      .special-card { flex-direction: row; }
+      .special-card img { width: 200px; height: 100%; min-height: 200px; }
+      .footer-top { flex-direction: row; justify-content: space-between; }
+    }
+
+    /* ============================================= */
+    /*  RESPONSIVE — DESKTOP                          */
+    /* ============================================= */
+    @media (min-width: 960px) {
+      section { padding: 110px 0; }
+      .nav-links { display: flex; }
+      .nav-toggle { display: none; }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 60px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 0 60px; }
+      .snack-grid { grid-template-columns: repeat(3, 1fr); }
+      .angebot-cards { grid-template-columns: repeat(3, 1fr); }
+      .kontakt-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+      .hero-content { padding: 80px 0 120px; }
+      .rabatt-inner { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!--  NAVIGATION                                -->
+  <!-- ========================================== -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-dot"></span>PALAIS MAX
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Über uns</a></li>
+        <li><a href="#menu">Karte</a></li>
+        <li><a href="#snacks">Snacks</a></li>
+        <li><a href="#angebote">Angebote</a></li>
+        <li><a href="#offnungszeiten">Zeiten</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" data-menu>Über uns</a>
+    <a href="#menu" data-menu>Kaffee &amp; Getränke</a>
+    <a href="#snacks" data-menu>Snacks</a>
+    <a href="#angebote" data-menu>Studenten-Angebote</a>
+    <a href="#wochenspecial" data-menu>Wochenspecial</a>
+    <a href="#offnungszeiten" data-menu>Öffnungszeiten</a>
+    <a href="#kontakt" data-menu>Kontakt</a>
+  </div>
+
+  <!-- ========================================== -->
+  <!--  HERO                                      -->
+  <!-- ========================================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1920&q=80" alt="Latte Art im Palais Max">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-tag">Karlsruhe · Seit 2026</p>
+      <h1 class="hero-title">Dein Café<br>auf der <span>Akademie&shy;straße</span></h1>
+      <p class="hero-subtitle">Zwischen Vorlesung und Feierabend — hier trifft sich Karlsruhe für den besten Kaffee der Stadt.</p>
+      <a href="#menu" class="hero-btn">
+        Zur Karte <i class="fa-solid fa-arrow-down"></i>
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <a href="#rabatt">
+        Entdecken <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  STUDENTEN-RABATT BANNER                   -->
+  <!-- ========================================== -->
+  <div class="rabatt-banner" id="rabatt">
+    <div class="container rabatt-inner">
+      <span class="rabatt-badge">Nur für Studierende</span>
+      <span class="rabatt-text"><strong>15 % Rabatt</strong> auf alle Kaffeegetränke mit gültigem Studierendenausweis</span>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!--  ÜBER UNS                                  -->
+  <!-- ========================================== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Gemütliche Atmosphäre im Palais Max">
+        </div>
+        <div class="about-text">
+          <p class="section-label reveal">Über uns</p>
+          <h2 class="section-title reveal reveal-delay-1">Mehr als ein Café. <br>Ein Treffpunkt.</h2>
+          <div class="divider reveal reveal-delay-2"></div>
+          <p class="reveal reveal-delay-2">
+            Das Palais Max ist aus einer einfachen Idee entstanden: Ein Ort, an dem Studierende, Lehrende und alle Karlsruher zusammenkommen — bei herausragendem Kaffee, hausgemachtem Kuchen und einer Atmosphäre, die zum Verweilen einlädt.
+          </p>
+          <p class="reveal reveal-delay-3">
+            Unsere Bohnen beziehen wir von der Karlsruher Rösterei Kaffeeform. Jede Tasse wird mit Sorgfalt und Liebe zum Detail zubereitet. Ob für die Lernsession, das Treffen mit Kommilitonen oder die gemeinsame Seminarvorbereitung — bei uns findest du deinen Platz.
+          </p>
+          <div class="about-features reveal reveal-delay-4">
+            <div class="about-feature">
+              <i class="fa-solid fa-mug-saucer"></i>
+              <span>Single-Origin Kaffee</span>
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-wifi"></i>
+              <span>Schnelles WLAN</span>
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-leaf"></i>
+              <span>Pflanzliche Milch</span>
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-award"></i>
+              <span>Handgebrüht</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  WOCHENSPECIAL                             -->
+  <!-- ========================================== -->
+  <section class="wochenspecial" id="wochenspecial">
+    <div class="container">
+      <p class="section-label reveal">Diese Woche</p>
+      <h2 class="section-title reveal reveal-delay-1">Unser Wochenspecial</h2>
+      <div class="divider reveal reveal-delay-2"></div>
+      <div class="special-card reveal reveal-delay-3" id="specialCard">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80" alt="Wochenspecial im Palais Max">
+        <div class="special-body">
+          <span class="special-badge" id="specialBadge">Diese Woche</span>
+          <h3 class="special-name" id="specialName">Honig-Zimt-Latte</h3>
+          <p class="special-desc" id="specialDesc">
+            Unser doppelter Espresso mit aufgeschäumter Hafermilch, einem Schuss wildem Honig aus dem Nordschwarzwald und einer Spur Ceylon-Zimt. Das perfekte Getränk für die kühle Karlsruher Jahreszeit.
+          </p>
+          <p class="special-price">
+            <span id="specialPrice">€ 4,50</span>
+            <span class="old-price" id="specialOld">€ 5,50</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  KAFFEE & GETRÄNKE                         -->
+  <!-- ========================================== -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <p class="section-label reveal">Unsere Karte</p>
+      <h2 class="section-title reveal reveal-delay-1">Kaffee &amp; Getränke</h2>
+      <p class="section-desc reveal reveal-delay-2">
+        Jede Tasse erzählt eine Geschichte — von der Bohne aus Äthiopien bis in dein Porzellan.
+      </p>
+      <div class="menu-tabs reveal reveal-delay-3">
+        <button class="menu-tab active" data-tab="kaffee">Kaffee</button>
+        <button class="menu-tab" data-tab="tee">Tee &amp; Mehr</button>
+        <button class="menu-tab" data-tab="kalt">Kalte Drinks</button>
+      </div>
+      <div class="menu-grid reveal reveal-delay-4">
+        <!-- KAFFEE -->
+        <div class="menu-panel active" data-panel="kaffee">
+          <ul>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Espresso</div>
+                <div class="menu-item-desc">Klassischer Double Shot aus unserer Hausmischung</div>
+              </div>
+              <span class="menu-item-price">€ 2,80</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Cappuccino</div>
+                <div class="menu-item-desc">Espresso mit samtig aufgeschäumter Milch</div>
+              </div>
+              <span class="menu-item-price">€ 3,80</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Flat White</div>
+                <div class="menu-item-desc">Doppelter Ristretto mit feinporiger Milch</div>
+              </div>
+              <span class="menu-item-price">€ 4,20</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Latte Macchiato</div>
+                <div class="menu-item-desc">Dreischichtig — Espresso, Milch, Schaum</div>
+              </div>
+              <span class="menu-item-price">€ 4,10</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Pour Over / Handbrüh</div>
+                <div class="menu-item-desc">Wöchselnde Single Origin, auf Wunsch erklärt</div>
+              </div>
+              <span class="menu-item-price">€ 4,50</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Cortado</div>
+                <div class="menu-item-desc">Espresso mit einem Schuss warmer Milch</div>
+              </div>
+              <span class="menu-item-price">€ 3,40</span>
+            </li>
+          </ul>
+        </div>
+        <!-- TEE -->
+        <div class="menu-panel" data-panel="tee">
+          <ul>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Loser Blatttee</div>
+                <div class="menu-item-desc">Earl Grey, Darjeeling, Grüner Sencha, Pfefferminze</div>
+              </div>
+              <span class="menu-item-price">€ 3,20</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Chai Latte</div>
+                <div class="menu-item-desc">Hausgemachte Chai-Gewürzmischung mit aufgeschäumter Milch</div>
+              </div>
+              <span class="menu-item-price">€ 4,30</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Heiße Schokolade</div>
+                <div class="menu-item-desc">Aus belgischer Edelbitterschokolade, auf Wunsch mit Sahne</div>
+              </div>
+              <span class="menu-item-price">€ 3,90</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Matcha Latte</div>
+                <div class="menu-item-desc">Zeremonieller Matcha aus Uji mit Hafermilch</div>
+              </div>
+              <span class="menu-item-price">€ 4,50</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Goldene Milch</div>
+                <div class="menu-item-desc">Kurkuma, Ingwer, Zimt und Hafermilch — wärmend und wohltuend</div>
+              </div>
+              <span class="menu-item-price">€ 3,80</span>
+            </li>
+          </ul>
+        </div>
+        <!-- KALTE DRINKS -->
+        <div class="menu-panel" data-panel="kalt">
+          <ul>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Cold Brew</div>
+                <div class="menu-item-desc">18 Stunden kalt extrahiert — smooth und kräftig</div>
+              </div>
+              <span class="menu-item-price">€ 4,00</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Iced Latte</div>
+                <div class="menu-item-desc">Espresso, eiskalte Milch, optional mit Vanille</div>
+              </div>
+              <span class="menu-item-price">€ 4,20</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Iced Matcha</div>
+                <div class="menu-item-desc">Matcha auf Eis mit Hafermilch und Agave</div>
+              </div>
+              <span class="menu-item-price">€ 4,50</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Hausgemachte Limonade</div>
+                <div class="menu-item-desc">Zitrone, Ingwer, Minze — saisonale Fruchtvarianten</div>
+              </div>
+              <span class="menu-item-price">€ 3,50</span>
+            </li>
+            <li class="menu-item">
+              <div>
+                <div class="menu-item-name">Smoothie des Tages</div>
+                <div class="menu-item-desc">Frisch gemixt — frag unser Team nach der aktuellen Sorte</div>
+              </div>
+              <span class="menu-item-price">€ 4,80</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  SNACKS                                    -->
+  <!-- ========================================== -->
+  <section class="snacks" id="snacks">
+    <div class="container">
+      <p class="section-label reveal">Kleine Gerichte</p>
+      <h2 class="section-title reveal reveal-delay-1">Snacks &amp; Kuchen</h2>
+      <p class="section-desc reveal reveal-delay-2">
+        Frisch gebacken und täglich zubereitet — ideal zum Kaffee oder als kleines Mittag.
+      </p>
+      <div class="snack-grid">
+        <div class="snack-card reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Croissant mit Mandeln">
+          <div class="snack-body">
+            <h3 class="snack-name">Buttercroissant</h3>
+            <p class="snack-desc">Goldbraun gebacken, in der Bäckerei nebenan jeden Morgen frisch geliefert.</p>
+            <span class="snack-price">€ 2,90</span>
+          </div>
+        </div>
+        <div class="snack-card reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?w=600&q=80" alt="Hausgemachter Kuchen">
+          <div class="snack-body">
+            <h3 class="snack-name">Kuchen des Tages</h3>
+            <p class="snack-desc">Jeden Tag ein anderer — von klassischem Marmorkuchen bis zur saisonalen Beeren-Torte.</p>
+            <span class="snack-price">ab € 3,80</span>
+          </div>
+        </div>
+        <div class="snack-card reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80" alt="Avocado-Toast">
+          <div class="snack-body">
+            <h3 class="snack-name">Avocado-Toast</h3>
+            <p class="snack-desc">Sauerteigbrot, zerdrückte Avocado, Chiliflocken, Zitronenabrieb und geröstete Sesamsaat.</p>
+            <span class="snack-price">€ 6,50</span>
+          </div>
+        </div>
+        <div class="snack-card reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1550507992-eb63ffee0847?w=600&q=80" alt="Bagel mit Lachs">
+          <div class="snack-body">
+            <h3 class="snack-name">Bagel Räucherlachs</h3>
+            <p class="snack-desc">Frisch gerösteter Bagel mit Frischkäse, Räucherlachs, Kapern und Dill.</p>
+            <span class="snack-price">€ 7,50</span>
+          </div>
+        </div>
+        <div class="snack-card reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=80" alt="French Toast">
+          <div class="snack-body">
+            <h3 class="snack-name">French Toast</h3>
+            <p class="snack-desc">Brioche in Zimt-Ei getränkt, gebraten, mit Ahornsirup und frischen Beeren.</p>
+            <span class="snack-price">€ 6,90</span>
+          </div>
+        </div>
+        <div class="snack-card reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1540426122409-2db0486793f0?w=600&q=80" alt="Energiebällchen">
+          <div class="snack-body">
+            <h3 class="snack-name">Energie-Bällchen</h3>
+            <p class="snack-desc">Datteln, Kakao, Haferflocken — vegan, zuckerfrei und perfekt für die Lernpause.</p>
+            <span class="snack-price">€ 2,20</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  STUDENTEN-ANGEBOTE                        -->
+  <!-- ========================================== -->
+  <section class="angebote" id="angebote">
+    <div class="container">
+      <p class="section-label reveal">Exklusiv</p>
+      <h2 class="section-title reveal reveal-delay-1">Studenten-Angebote</h2>
+      <p class="section-desc reveal reveal-delay-2">
+        Wir wissen, wie es ist, mit kleinem Budget durch den Unialltag zu kommen. Deshalb bieten wir dir mehr.
+      </p>
+      <div class="angebot-cards">
+        <div class="angebot reveal reveal-delay-1">
+          <div class="angebot-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>15 % auf alle Kaffees</h3>
+          <p>Zeig einfach deinen gültigen Studierendenausweis beim Bezahlen — auf alle Espresso-basierten Getränke, den ganzen Tag über.</p>
+          <span class="angebot-tag">Ganztägig</span>
+        </div>
+        <div class="angebot reveal reveal-delay-2">
+          <div class="angebot-icon"><i class="fa-solid fa-book-open"></i></div>
+          <h3>Lern-Combo ab 14 Uhr</h3>
+          <p>Ein Cappuccino oder Latte deiner Wahl plus ein Stück Kuchen des Tages für nur € 6,50 — der perfekte Start in die Nachmittags-Lernsession.</p>
+          <span class="angebot-tag">Ab 14:00</span>
+        </div>
+        <div class="angebot reveal reveal-delay-3">
+          <div class="angebot-icon"><i class="fa-solid fa-users"></i></div>
+          <h3>Gruppen-Rabatt</h3>
+          <p>Ihr seid zu fünft oder mehr? Dann bekommt alle zusätzlich 10 % Rabatt auf die gesamte Bestellung — perfect für Lerngruppen.</p>
+          <span class="angebot-tag">Ab 5 Personen</span>
+        </div>
+        <div class="angebot reveal reveal-delay-1">
+          <div class="angebot-icon"><i class="fa-solid fa-stamp"></i></div>
+          <h3>Stempelkarte</h3>
+          <p>Zehn Kaffees kaufen, den elften gratis — ohne Anmeldung, ohne App. Einfach Stempelkarte an der Theke mitnehmen.</p>
+          <span class="angebot-tag">Für alle</span>
+        </div>
+        <div class="angebot reveal reveal-delay-2">
+          <div class="angebot-icon"><i class="fa-solid fa-mug-hot"></i></div>
+          <h3>Prüfungs-Wochen</h3>
+          <p>In der vorlesungsfreien Zeit und während Prüfungsphasen gibt es verlängerte Öffnungszeiten und Extra-Rabatte für alle Studierenden.</p>
+          <span class="angebot-tag">Saisonaler</span>
+        </div>
+        <div class="angebot reveal reveal-delay-3">
+          <div class="angebot-icon"><i class="fa-solid fa-laptop"></i></div>
+          <h3>WLAN &amp; Steckdosen</h3>
+          <p>Kostenloses, schnelles WLAN für alle Gäste. An jedem Tisch findest du eine Steckdose — damit der Laptop nicht schlapp macht.</p>
+          <span class="angebot-tag">Kostenlos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  ÖFFNUNGSZEITEN                            -->
+  <!-- ========================================== -->
+  <section class="offnungszeiten" id="offnungszeiten">
+    <div class="container">
+      <p class="section-label reveal">Wann du uns findest</p>
+      <h2 class="section-title reveal reveal-delay-1">Öffnungszeiten</h2>
+      <div class="divider reveal reveal-delay-2"></div>
+      <p class="section-desc reveal reveal-delay-2">
+        Montag bis Freitag sind wir für dich da — und am Wochenende lässt sich's bei uns besonders gut in den Tag starten.
+      </p>
+      <div class="zeiten-grid reveal reveal-delay-3" id="zeitenGrid">
+        <div class="zeit-row" data-day="1">
+          <span class="zeit-tag">Montag</span>
+          <span class="zeit-time">08:00 – 19:00</span>
+        </div>
+        <div class="zeit-row" data-day="2">
+          <span class="zeit-tag">Dienstag</span>
+          <span class="zeit-time">08:00 – 19:00</span>
+        </div>
+        <div class="zeit-row" data-day="3">
+          <span class="zeit-tag">Mittwoch</span>
+          <span class="zeit-time">08:00 – 19:00</span>
+        </div>
+        <div class="zeit-row" data-day="4">
+          <span class="zeit-tag">Donnerstag</span>
+          <span class="zeit-time">08:00 – 19:00</span>
+        </div>
+        <div class="zeit-row" data-day="5">
+          <span class="zeit-tag">Freitag</span>
+          <span class="zeit-time">08:00 – 20:00</span>
+        </div>
+        <div class="zeit-row" data-day="6">
+          <span class="zeit-tag">Samstag</span>
+          <span class="zeit-time">09:00 – 18:00</span>
+        </div>
+        <div class="zeit-row" data-day="0">
+          <span class="zeit-tag">Sonntag</span>
+          <span class="zeit-time">10:00 – 17:00</span>
+        </div>
+      </div>
+      <div class="zeiten-note reveal reveal-delay-4">
+        <i class="fa-solid fa-circle-info"></i>
+        An Feiertagen können die Öffnungszeiten abweichen. Folge uns auf Instagram, um nichts zu verpassen.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  KONTAKT                                   -->
+  <!-- ========================================== -->
+  <section class="kontakt" id="kontakt">
+    <div class="container">
+      <p class="section-label reveal">Besuche uns</p>
+      <h2 class="section-title reveal reveal-delay-1">Kontakt &amp; Anfahrt</h2>
+      <div class="divider reveal reveal-delay-2"></div>
+      <div class="kontakt-grid">
+        <div class="kontakt-info reveal reveal-delay-2">
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h4>Adresse</h4>
+              <p>Akademiestraße 28a<br>76133 Karlsruhe</p>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <h4>Telefon</h4>
+              <p>0721 XXXXXXX</p>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h4>E-Mail</h4>
+              <p>hallo@palaismax.de</p>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon"><i class="fa-solid fa-train-tram"></i></div>
+            <div>
+              <h4>ÖPNV</h4>
+              <p>Haltestelle Kronenplatz, 3 Min. zu Fuß<br>Straßenbahnlinien 1, 2, 4, 5</p>
+            </div>
+          </div>
+        </div>
+        <div class="kontakt-map reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1524813686514-a57563d77965?w=800&q=80" alt="Straße in Karlsruhe — Akademiestraße">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!--  FOOTER                                    -->
+  <!-- ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">PALAIS <span>MAX</span></div>
+          <p style="margin-top: 12px; font-size: 0.9rem; color: rgba(245,240,232,0.5);">
+            Akademiestraße 28a, Karlsruhe<br>
+            <span style="color: var(--gold-accent);">Dein Café auf der Akademiestraße</span>
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">Über uns</a>
+          <a href="#menu">Karte</a>
+          <a href="#snacks">Snacks</a>
+          <a href="#angebote">Angebote</a>
+          <a href="#kontakt">Kontakt</a>
+          <a href="#impressum">Impressum</a>
+        </div>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="Google Maps"><i class="fa-solid fa-map-location-dot"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Palais Max. Alle Rechte vorbehalten.</span>
+        <span><a href="#impressum" id="impressum">Impressum</a> &middot; <a href="#datenschutz">Datenschutzerklärung</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!--  JAVASCRIPT                                -->
+  <!-- ========================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      /* --------------------------------------------
+       *  SCROLL REVEAL OBSERVER
+       * -------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealEls.forEach(function(el) { revealObserver.observe(el); });
+
+      /* --------------------------------------------
+       *  NAVIGATION SCROLL EFFECT
+       * -------------------------------------------- */
+      var nav = document.getElementById('nav');
+      var lastScroll = 0;
+
+      window.addEventListener('scroll', function() {
+        var st = window.pageYOffset;
+        if (st > 60) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+        lastScroll = st;
+      }, { passive: true });
+
+      /* --------------------------------------------
+       *  MOBILE MENU
+       * -------------------------------------------- */
+      var toggle = document.getElementById('navToggle');
+      var menu = document.getElementById('mobileMenu');
+      var overlay = document.getElementById('mobileOverlay');
+      var menuLinks = menu.querySelectorAll('a');
+
+      function openMenu() {
+        toggle.classList.add('active');
+        menu.classList.add('open');
+        overlay.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMenu() {
+        toggle.classList.remove('active');
+        menu.classList.remove('open');
+        overlay.classList.remove('visible');
+        document.body.style.overflow = '';
+      }
+
+      toggle.addEventListener('click', function() {
+        menu.classList.contains('open') ? closeMenu() : openMenu();
+      });
+      overlay.addEventListener('click', closeMenu);
+      menuLinks.forEach(function(link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      /* --------------------------------------------
+       *  MENU TABS
+       * -------------------------------------------- */
+      var tabs = document.querySelectorAll('.menu-tab');
+      var panels = document.querySelectorAll('.menu-panel');
+
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function(t) { t.classList.remove('active'); });
+          panels.forEach(function(p) { p.classList.remove('active'); });
+          tab.classList.add('active');
+          document.querySelector('[data-panel="' + target + '"]').classList.add('active');
+        });
+      });
+
+      /* --------------------------------------------
+       *  HEUTE-HERVORHEBUNG ÖFFNUNGSZEITEN
+       * -------------------------------------------- */
+      var today = new Date().getDay(); // 0=Sun
+      var zeitRows = document.querySelectorAll('.zeit-row');
+      zeitRows.forEach(function(row) {
+        var day = parseInt(row.getAttribute('data-day'));
+        if (day === today) {
+          row.classList.add('heute');
+          row.querySelector('.zeit-tag').textContent = 'Heute';
+        }
+      });
+
+      /* --------------------------------------------
+       *  WOCHENSPECIAL (ROTIEREND)
+       * -------------------------------------------- */
+      var specials = [
+        {
+          name: 'Honig-Zimt-Latte',
+          desc: 'Unser doppelter Espresso mit aufgeschäumter Hafermilch, einem Schuss wildem Honig aus dem Nordschwarzwald und einer Spur Ceylon-Zimt.',
+          price: '€ 4,50',
+          old: '€ 5,50'
+        },
+        {
+          name: 'Lavendel-Cold-Brew',
+          desc: '18 Stunden kalt extrahierter Cold Brew, verfeinert mit Lavendelsirup und einem Hauch Vanille.',
+          price: '€ 4,80',
+          old: '€ 5,80'
+        },
+        {
+          name: 'Matcha-Honig-Bowl',
+          desc: 'Cremiger Matcha mit griechischem Joghurt, Granola, frischen Früchten und einem Löffel Blütenhonig.',
+          price: '€ 7,50',
+          old: '€ 8,90'
+        },
+        {
+          name: 'Kardamom-Rose-Latte',
+          desc: 'Ein Hauch Orient in Karlsruhe: Espresso mit aufgeschäumter Milch, Kardamom und Rosenwasser.',
+          price: '€ 4,80',
+          old: '€ 5,50'
+        }
+      ];
+
+      var weekNum = getWeekNumber(new Date()) % specials.length;
+      var special = specials[weekNum];
+      document.getElementById('specialName').textContent = special.name;
+      document.getElementById('specialDesc').textContent = special.desc;
+      document.getElementById('specialPrice').textContent = special.price;
+      document.getElementById('specialOld').textContent = special.old;
+
+      function getWeekNumber(d) {
+        var onejan = new Date(d.getFullYear(), 0, 1);
+        return Math.ceil(((d - onejan) / 86400000 + onejan.getDay() + 1) / 7);
+      }
+
+      /* --------------------------------------------
+       *  SMOOTH ANCHOR OFFSET
+       * -------------------------------------------- */
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            var offset = nav.offsetHeight + 16;
+            var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        });
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

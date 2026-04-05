@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Poesia | Kaffeehaus & Pasticceria Karlsruhe – Waldstraße 66</title>
+    <meta name="description" content="La Poesia – Ihr italienisches Kaffeehaus in Karlsruhe. Spezialitätenkaffee, hausgemachte Kuchen und ein stilles Ambiente. Waldstraße 66.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --cream: #FDF6EC;
+            --cream-dark: #F5EDDE;
+            --green: #1B4332;
+            --green-light: #2D6A4F;
+            --green-mid: #40916C;
+            --gold: #D4A843;
+            --gold-light: #E8C86A;
+            --warm: #8B6914;
+            --brown: #5C3D2E;
+            --text: #2C1810;
+            --text-light: #6B5344;
+            --white: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box;}
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+        }
+        /* === LOADER === */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--green);
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 20px;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader.hidden { opacity: 0; visibility: hidden; }
+        #loader .cup {
+            font-size: 32px; color: var(--gold);
+            animation: steam 1.5s ease infinite;
+        }
+        @keyframes steam {
+            0%, 100% { opacity: 1; transform: translateY(0); }
+            50% { opacity: 0.6; transform: translateY(-5px); }
+        }
+        #loader .text {
+            font-family: 'Fraunces', serif;
+            font-size: 18px; color: var(--gold-light);
+            letter-spacing: 4px; text-transform: uppercase;
+        }
+        /* === NAV === */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(253, 246, 236, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000; padding: 0 24px;
+            border-bottom: 1px solid var(--cream-dark);
+            transform: translateY(-100%);
+            animation: slideDown 0.6s ease forwards 0.8s;
+        }
+        @keyframes slideDown { to { transform: translateY(0); } }
+        nav .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 70px;
+        }
+        nav .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 22px; color: var(--green);
+            text-decoration: none; font-weight: 600;
+            font-style: italic; letter-spacing: 1px;
+        }
+        nav .logo span { color: var(--gold); }
+        nav .nav-links { display: none; gap: 28px; list-style: none;}
+        nav .nav-links a {
+            text-decoration: none; color: var(--text);
+            font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px;
+            transition: color 0.3s ease; font-weight: 600;
+        }
+        nav .nav-links a:hover { color: var(--gold); }
+        nav .cta-btn {
+            background: var(--green); color: var(--white);
+            padding: 10px 24px; border: none;
+            font-family: 'Instrument Sans', sans-serif;
+            font-weight: 600; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 1px;
+            cursor: pointer; transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        nav .cta-btn:hover { background: var(--gold); color: var(--green); }
+        .hamburger {
+            display: flex; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; padding: 8px;
+        }
+        .hamburger span {
+            width: 24px; height: 2px; background: var(--green);
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .mobile-menu {
+            position: fixed; top: 70px; left: 0; width: 100%;
+            height: calc(100vh - 70px);
+            background: var(--cream);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 32px;
+            z-index: 999;
+            transform: translateX(100%); transition: transform 0.4s ease;
+        }
+        .mobile-menu.open { transform: translateX(0); }
+        .mobile-menu a {
+            font-family: 'Fraunces', serif; font-size: 28px;
+            color: var(--green); text-decoration: none;
+            font-style: italic; transition: color 0.3s;
+        }
+        .mobile-menu a:hover { color: var(--gold); }
+        @media (min-width: 768px) {
+            nav .nav-links { display: flex; }
+            .hamburger { display: none; }
+        }
+        /* === HERO === */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 100px 24px 60px;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.88), rgba(27, 67, 50, 0.7)),
+                url('https://images.unsplash.com/photo-1495474472287-40c6e910ec53?w=1920&q=75') center/cover no-repeat;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative; z-index: 1;
+            opacity: 0; animation: fadeInUp 0.8s ease forwards 1.2s;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-ornament {
+            color: var(--gold); font-size: 32px; margin-bottom: 16px;
+            opacity: 0; animation: fadeIn 0.6s ease forwards 1.6s;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .hero h1 {
+            font-size: clamp(48px, 10vw, 100px);
+            color: var(--cream); line-height: 1.1; margin-bottom: 12px;
+            font-weight: 300;
+        }
+        .hero h1 em { color: var(--gold); font-weight: 400; }
+        .hero .tagline {
+            font-size: clamp(15px, 2.5vw, 20px);
+            color: rgba(253, 246, 236, 0.75);
+            margin-bottom: 32px; font-weight: 400;
+            font-family: 'Instrument Sans', sans-serif;
+        }
+        .hero-buttons {
+            display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--gold); color: var(--green);
+            padding: 14px 36px; font-family: 'Instrument Sans', sans-serif;
+            font-weight: 600; font-size: 13px; text-transform: uppercase;
+            letter-spacing: 1px; text-decoration: none;
+            transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--cream); transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 168, 67, 0.3);
+        }
+        .btn-secondary {
+            background: transparent; color: var(--cream);
+            padding: 14px 36px; font-family: 'Instrument Sans', sans-serif;
+            font-weight: 600; font-size: 13px; text-transform: uppercase;
+            letter-spacing: 1px; text-decoration: none;
+            border: 2px solid rgba(253,246,236,0.6);
+            transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-secondary:hover {
+            border-color: var(--gold); color: var(--gold);
+        }
+        .scroll-indicator {
+            position: absolute; bottom: 32px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center;
+            gap: 8px;
+            opacity: 0; animation: fadeIn 0.6s ease forwards 2s;
+        }
+        .scroll-indicator span {
+            font-size: 11px; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--gold-light);
+        }
+        .scroll-indicator .arrow {
+            width: 20px; height: 20px;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            transform: rotate(45deg);
+            animation: bounce 1.5s ease infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(8px); }
+        }
+        /* === SECTIONS COMMON === */
+        section { padding: 80px 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-label {
+            display: inline-block; font-size: 11px;
+            text-transform: uppercase; letter-spacing: 3px;
+            color: var(--gold); font-weight: 600; margin-bottom: 12px;
+            font-family: 'Instrument Sans', sans-serif;
+        }
+        .section-title {
+            font-size: clamp(32px, 5vw, 56px);
+            color: var(--green); margin-bottom: 16px; line-height: 1.1;
+        }
+        .section-subtitle {
+            font-size: 16px; color: var(--text-light);
+            max-width: 600px; margin-bottom: 48px;
+        }
+        /* Reveal */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1; transform: translateY(0);
+        }
+        /* === ABOUT === */
+        #über-uns { background: var(--cream); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr;
+            gap: 40px; align-items: center;
+        }
+        .about-image {
+            position: relative; border-radius: 12px;
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%; height: 400px; object-fit: cover;
+            display: block; transition: transform 0.5s ease;
+        }
+        .about-image:hover img { transform: scale(1.05); }
+        .about-image .img-tag {
+            position: absolute; bottom: 16px; left: 16px;
+            background: var(--gold); color: var(--green);
+            padding: 6px 16px; font-weight: 600;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+            font-family: 'Instrument Sans', sans-serif;
+        }
+        .about-text p { margin-bottom: 16px; font-size: 16px; color: var(--text-light); }
+        .about-text .highlight { color: var(--green-light); font-weight: 600; }
+        .about-quote {
+            margin-top: 32px; padding: 24px 20px;
+            border-left: 3px solid var(--gold);
+            font-family: 'Fraunces', serif;
+            font-style: italic; font-size: 18px; color: var(--green);
+            line-height: 1.5;
+        }
+        @media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+        /* === KAFFEE === */
+        #kaffee { background: var(--green); color: var(--cream); }
+        #kaffee .section-title { color: var(--cream); }
+        #kaffee .section-subtitle { color: rgba(253,246,236,0.7); }
+        .coffee-grid {
+            display: grid; grid-template-columns: 1fr; gap: 20px;
+        }
+        .coffee-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 32px 24px;
+            text-align: center; transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .coffee-card::before {
+            content: ''; position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .coffee-card:hover::before { transform: scaleX(1); }
+        .coffee-card:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-4px);
+        }
+        .coffee-icon {
+            width: 64px; height: 64px;
+            background: rgba(212,168,67,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px; color: var(--gold); font-size: 24px;
+        }
+        .coffee-card h3 {
+            font-size: 22px; color: var(--cream); margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .coffee-card p {
+            font-size: 14px; color: rgba(253,246,236,0.7);
+            margin-bottom: 12px;
+        }
+        .coffee-card .price {
+            font-family: 'Fraunces', serif; font-size: 20px; color: var(--gold);
+        }
+        .coffee-card .origin {
+            font-size: 11px; text-transform: uppercase;
+            letter-spacing: 1px; color: var(--gold-light);
+            margin-top: 8px;
+        }
+        @media (min-width: 560px) { .coffee-grid { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 900px) { .coffee-grid { grid-template-columns: repeat(3, 1fr); } }
+        /* === KUCHEN === */
+        #kuchen { background: var(--cream-dark); }
+        .cake-showcase { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        .cake-card {
+            background: var(--white); border-radius: 16px; overflow: hidden;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05); transition: all 0.4s ease;
+        }
+        .cake-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+        .cake-card-img {
+            width: 100%; height: 220px; object-fit: cover; display: block;
+            transition: transform 0.5s ease;
+        }
+        .cake-card:hover .cake-card-img { transform: scale(1.05); }
+        .cake-card-img-wrapper { overflow: hidden; position: relative; }
+        .cake-card-img-wrapper .badge {
+            position: absolute; top: 16px; right: 16px;
+            background: var(--gold); color: var(--green);
+            padding: 4px 12px; font-size: 10px;
+            font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; border-radius: 4px;
+            font-family: 'Instrument Sans', sans-serif;
+        }
+        .cake-card-body { padding: 24px; }
+        .cake-card-body h3 { font-size: 20px; color: var(--green); margin-bottom: 8px;}
+        .cake-card-body p { font-size: 14px; color: var(--text-light); margin-top: 0; margin-bottom: 12px;}
+        .cake-card-body .price-row { display:flex; align-items: center; justify-content: space-between;}
+        .cake-card-body .price { font-family: 'Fraunces', serif; font-size: 20px; color: var(--gold); }
+        /* === AMBIENTE === */
+        #ambiente { background: var(--cream); }
+        .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .gallery-item { overflow: hidden; border-radius: 8px; position: relative; cursor: pointer; }
+        .gallery-item img {
+            width: 100%; height: 200px; object-fit: cover; display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(27,67,50,0.6);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .overlay { opacity: 1; }
+        .gallery-item .overlay span {
+            color: var(--gold); font-family: 'Fraunces', serif;
+            font-size: 18px; font-style: italic;
+        }
+        .gallery-item.tall { grid-row: span 2; }
+        .gallery-item.tall img { height: 408px;}
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item.wide img { height: 200px; }
+        @media (min-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        }
+        /* === QUOTE === */
+        .quote-section { background: var(--green); padding: 80px 24px; text-align: center; }
+        .quote-section blockquote {
+            max-width: 700px; margin: 0 auto;
+            font-family: 'Fraunces', serif;
+            font-size: clamp(24px, 4vw, 36px);
+            font-style: italic; color: var(--cream);
+            line-height: 1.4; margin-bottom: 16px;
+        }
+        .quote-section blockquote::before { content: '"'; color: var(--gold); font-size: 48px; }
+        .quote-section blockquote::after { content: '"'; color: var(--gold); font-size: 48px; }
+        .quote-section cite {
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 14px; color: var(--gold-light);
+            text-transform: uppercase; letter-spacing: 2px; font-style: normal;
+        }
+        /* === HOURS === */
+        #oeffnungszeiten { background: var(--cream-dark); }
+        .hours-wrapper { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        .hours-card {
+            background: var(--white); border-radius: 16px; padding: 40px 32px;
+            border: 1px solid var(--cream-dark);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        }
+        .hours-card h3 { font-size: 28px; color: var(--green); margin-bottom: 24px;}
+        .hours-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid var(--cream-dark);
+        }
+        .hours-row:last-child { border-bottom: none; }
+        .hours-row .day { font-weight: 600; font-size: 15px; }
+        .hours-row .time { color: var(--green-light); font-weight: 600; font-size: 15px; }
+        .today-highlight { color: var(--gold) !important; }
+        .hours-extra {
+            margin-top: 24px; padding: 16px;
+            background: rgba(212,168,67,0.1);
+            border-radius:8px; border-left: 3px solid var(--gold);
+        }
+        .hours-extra p { font-size: 14px; color: var(--text-light); }
+        .hours-extra strong { color: var(--gold); }
+        @media (min-width: 768px) { .hours-wrapper { grid-template-columns: 1fr 1fr; } }
+        /* === KONTAKT === */
+        #kontakt { background: var(--cream); }
+        .contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px;}
+        .contact-map { border-radius: 12px; overflow: hidden; height: 300px; }
+        .contact-map iframe { width: 100%; height: 100%; border: none; filter: saturate(0.7) brightness(1.05); }
+        .contact-info-cards { display: grid; gap: 16px; }
+        .contact-card {
+            background: var(--white); padding: 24px; border-radius: 12px;
+            display: flex; gap: 16px; align-items: flex-start;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 10px rgba(0,0,0,0.03);
+        }
+        .contact-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .contact-card .icon-circle {
+            width: 48px; height: 48px; background: var(--green);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: var(--gold); font-size: 18px; flex-shrink: 0;
+        }
+        .contact-card h4 {
+            font-family: 'Instrument Sans', sans-serif; font-size: 14px;
+            text-transform: uppercase; letter-spacing: 1px;
+            font-weight: 700; color: var(--green); margin-bottom: 4px;
+        }
+        .contact-card p { font-size: 15px; color: var(--text-light); }
+        .contact-card a { color: var(--green-light); text-decoration: none; }
+        @media (min-width:768) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+        /* === FOOTER === */
+        footer {
+            background: var(--green); border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 60px 24px 32px; color: var(--cream);
+        }
+        .footer-top {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 40px; margin-bottom: 40px;
+        }
+        .footer-brand .logo {
+            font-family: 'Fraunces', serif; font-size: 28px;
+            color: var(--cream); font-style: italic; font-weight: 600;
+        }
+        .footer-brand .logo span { color: var(--gold); }
+        .footer-brand p { font-size: 14px; color: rgba(253,246,236,0.6); margin-top: 8px; max-width: 300px; }
+        .footer-social { display: flex; gap: 12px; margin-top: 16px; }
+        .footer-social a {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1); display: flex;
+            align-items: center; justify-content: center;
+            color: var(--cream); text-decoration: none;
+            transition: all 0.3s ease; border-radius: 50%;
+        }
+        .footer-social a:hover { background: var(--gold); color: var(--green); }
+        .footer-links h4 {
+            font-family: 'Instrument Sans', sans-serif; font-size: 13px;
+            text-transform: uppercase; letter-spacing: 2px;
+            font-weight: 700; color: var(--cream); margin-bottom: 16px;
+        }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 8px; }
+        .footer-links a {
+            color: rgba(253,246,236,0.6); text-decoration: none;
+            font-size: 14px; transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--gold); }
+        @media (min-width: 768px) { .footer-top { flex-direction: row; justify-content: space-between; } }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px; display: flex;
+            flex-direction: column; gap: 8px; text-align: center;
+        }
+        @media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; } }
+        .footer-bottom p { font-size: 13px; color: rgba(253,246,236,0.5); }
+        /* === BACK TO TOP === */
+        .back-to-top {
+            position: fixed; bottom: 24px; right: 24px;
+            width: 48px; height: 48px;
+            background: var(--green); color: var(--gold);
+            border: none; cursor: pointer; font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all  0.3s ease; z-index: 998;
+            border-radius: 50%;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--gold); color: var(--green); transform: translateY(-2px); }
+        /* === RESPONSIVE CAKE GRID FIX === */
+        @media (min-width: 640px) { .cake-showcase { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 960px) { .cake-showcase { grid-template-columns: repeat(3, 1fr); } }
+    </style>
+</head>
+<body>
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="cup">&#9749;</div>
+        <div class="text">La Poesia</div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">La <span>Poesia</span></a>
+            <ul class="nav-links">
+                <li><a href="#über-uns">Über Uns</a></li>
+                <li><a href="#kaffee">Kaffee & Tee</a></li>
+                <li><a href="#kuchen">Kuchen</a></li>
+                <li><a href="#ambiente">Ambiente</a></li>
+                <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+            <a href="tel:0721XXXXXXXX" class="cta-btn"><i class="fas fa-phone"></i> Anrufen</a>
+            <button class="hamburger" aria-label="Menü öffnen">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu">
+        <a href="#über-uns">Über Uns</a>
+        <a href="#kaffee">Kaffee & Tee</a>
+        <a href="#kuchen">Kuchen</a>
+        <a href="#ambiente">Ambiente</a>
+        <a href="#oeffnungszeiten">Öffnungszeiten</a>
+        <a href="#kontakt">Kontakt</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-ornament">&lowast;</div>
+            <h1>La <em>Poesia</em></h1>
+            <p class="tagline">Kaffeehaus &amp; Pasticceria in Karlsruhe<br>Ein Stück Italien im Herzen der Stadt – seit 2022.</p>
+            <div class="hero-buttons">
+                <a href="#kaffee" class="btn-primary"><i class="fas fa-mug-hot"></i> Entdecken</a>
+                <a href="tel:0721XXXXXXXX" class="btn-secondary"><i class="fas fa-phone"></i> 0721 XXXXXXX</a>
+            </div>
+            </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="über-uns">
+        <div class="container">
+            <div class="about-grid reveal">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=800&q=75" alt="La Poesia Café in Karlsruhe" loading="lazy">
+                    <div class="img-tag"><i class="fas fa-coffee"></i> Spezialitätenröstung</div>
+                </div>
+                <div class="about-text">
+                    <span class="section-label">La nostra storia</span>
+                    <h2 class="section-title">Wo Kaffee zur Poesie wird</h2>
+                    <p><span class="highlight">La Poesia</span> ist mehr als ein Café – es ist ein Gefühl. Wir glauben, dass jede Tasse Kaffee eine Geschichte erzählt. Vom Anbau in den Hochländern Äthiopiens bis zu Ihrer Tasse in Karlsruhe verfolgt jeder Schluck einen Weg voller Leidenschaft.</p>
+                    <p>Unsere Bohnen beziehen wir aus nachhaltigem Anbau, rösten sie in kleinen Chargen und brühen sie mit Sorgfalt und Respekt vor dem Handwerk. Unser Kuchen wird täglich frisch gebacken – nach originalen italienischen Familienrezepten.</p>
+                    <p>Kommen Sie vorbei in der <span class="highlight">Waldstraße 66</span> – in der ruhigen Weststadt von Karlsruhe. Ein Ort zum Durchatmen, Genießen und Verweilen.</p>
+                    <div class="about-quote">
+                        „Einmal ist keinmal", sagt man. Aber bei uns schmeckt jede Tasse wie ein Gedicht – und die wollen wir Ihnen immer wieder vorlesen.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KAFFEE SPEZIALITÄTEN -->
+    <section id="kaffee">
+        <div class="container">
+            <div class="reveal" style="text-align: center;">
+                <span class="section-label">Il nostro caffè</span>
+                <h2 class="section-title">Kaffee &amp; Tee Spezialitäten</h2>
+                <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Jede Tasse ist ein Meisterwerk. Wir verwenden ausschließlich handverlesene Bohnen aus den besten Anbauregionen der Welt.</p>
+            </div>
+            <div class="coffee-grid">
+                <div class="coffee-card reveal">
+                    <div class="coffee-icon"><i class="fas fa-mug-hot"></i></div>
+                    <h3>Espresso Classico</h3>
+                    <p>Doppelter Espresso, cremige Crema, intensiver Körper. Das Fundament italienischer Kaffeekunst.</p>
+                    <div class="price">&euro;2.80</div>
+                    <div class="origin">Single Origin – Colombia Huila</div>
+            </div>
+                <div class="coffee-card reveal">
+                    <div class="coffee-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cappuccino</h3>
+                    <p>Milchschaum wie Wolken, Espresso mit Charakter. Klassisch zubereitet – wie in Rom am Morgen.</p>
+                    <div class="price">&euro;3.90</div>
+                    <div class="origin">Hausröstung – Äthiopien Yirgacheffe</div>
+            </div>
+                <div class="coffee-card reveal">
+                    <div class="coffee-icon"><i class="fas fa-droplet"></i></div>
+                    <h3>Flat White</h3>
+                    <p>Samtiger Mikroschaum, kräftiger Doppelshot. Die australische Interpretation mit italienischem Herz.</p>
+                    <div class="price">&euro;4.50</div>
+                    <div class="origin">Blend No. 7 – Brasilien &amp; Guatemala</div>
+            </div>
+                <div class="coffee-card reveal">
+                    <div class="coffee-icon"><i class="fa fa-leaf"></i></div>
+                    <h3>Pour Over (Handfilter)</h3>
+                    <p>Langsam und achtsam von Hand aufgebrüht. Für alle, die Kaffee zelebrieren wollen.</p>
+                    <div class="price">&euro;5.20</div>
+                    <div class="origin">Wechselnd – Kenya AA / Panama Geisha</div>
+            </div>
+                <div class="coffee-card reveal">
+                    <div class="coffee-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>Cold Brew</h3>
+                    <p>24 Stunden kalt extrahiert. Mild, fruchtig und erfrischend – perfekt an warmen Tagen.</p>
+                    <div class="price">&euro;4.90</div>
+                    <div class="origin">Guatemala Antigua – schokoladig-nussig</div>
+            </div>
+                <div class="coffee-card reveal">
+                    <div class="coffee-icon"><i class="fas fa-mug-saucer"></i></div>
+                    <h3>Matcha Latte</h3>
+                    <p>Zeremonieller Matcha aus Uji, Kyoto. Cremig aufgeschäumt mit Hafermilch oder normaler Milch.</p>
+                    <div class="price">&euro;4.80</div>
+                    <div class="origin">Uji, Kyoto – Zeremoniequalität</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KUCHEN -->
+    <section id="kuchen">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Dolci italiani</span>
+                <h2 class="section-title">Hausgemachter Kuchen</h2>
+                <p class="section-subtitle">Jeden Morgen frisch gebacken in unserer Küche. Nach original italienischen Familienrezepten – mit viel Butter, Liebe und Tradition.</p>
+            </div>
+            <div class="cake-showcase">
+                <div class="cake-card reveal">
+                    <div class="cake-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&q=75" alt="Tiramisu" class="cake-card-img" loading="lazy">
+                        <div class="badge">Klassiker</div>
+                    </div>
+                    <div class="cake-card-body">
+                        <h3>Tiramisù della Casa</h3>
+                        <p>Unser Tiramisù nach Mamas Rezept. Mascarpone, Savoiardi, Espresso und ein Hauch Amaretto. Einfach unwiderstehlich.</p>
+                        <div class="price-row">
+                            <span class="price">&euro;5.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-card reveal">
+                    <div class="cake-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=75" alt="Cannoli" class="cake-card-img" loading="lazy">
+                        <div class="badge">Sizilianisch</div>
+                    </div>
+                    <div class="cake-card-body">
+                        <h3>Cannoli Siciliani</h3>
+                        <p>Knusprige Teigröhren, gefüllt mit gesüßter Ricotta, kandierten Orangen und Pistazien aus Bronte.</p>
+                        <div class="price-row">
+                            <span class="price">&euro;4.20</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-card reveal">
+                    <div class="cake-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1612809076621-cb20d0e0649d?w=600&q=75" alt="Ciambella" class="cake-card-img" loading="lazy">
+                    </div>
+                    <div class="cake-card-body">
+                        <h3>Ciapetta al Cioccolato</h3>
+                        <p>Zarter Schokoladen-Blätterteig, gefüllt mit flüssigem Kern. Ein Traum für jeden Schokoladenliebhaber.</p>
+                        <div class="price-row">
+                            <span class="price">&euro;3.80</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-card reveal">
+                    <div class="cake-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=75" alt="Panna Cotta" class="cake-card-img" loading="lazy">
+                        <div class="badge">Empfehlung</div>
+                    </div>
+                    <div class="cake-card-body">
+                        <h3>Panna Cotta</h3>
+                        <p>Cremig-leicht mit frischer Vanille und einem Spiegel aus Beeren. Der süße Abschluss eines perfekten Nachmittags.</p>
+                        <div class="price-row">
+                            <span class="price">&euro;4.90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-card reveal">
+                    <div class="cake-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=75" alt="Croissant" class="cake-card-img" loading="lazy">
+                    </div>
+                    <div class="cake-card-body">
+                        <h3>Croissant alle Mandorle</h3>
+                        <p>Buttriges Croissant gefüllt mit Mandelcreme und überbacken mit gehackten Mandeln. Perfekt zum Cappuccino.</p>
+                        <div class="price-row">
+                            <span class="price">&euro;3.50</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-card reveal">
+                    <div class="cake-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=75" alt="Torta della Nonna" class="cake-card-img" loading="lazy">
+                        <div class="badge">Neu</div>
+                    </div>
+                    <div class="cake-card-body">
+                        <h3>Torta della Nonna</h3>
+                        <p>Der Klassiker toskanischer Großmütter: Mürbeteig mit Cremefüllung, Pinienkerne und Puderzucker. Einfach, wie er sein muss.</p>
+                        <div class="price-row">
+                            <span class="price">&euro;4.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <div class="quote-section reveal">
+        <blockquote>Kaffee ist der einzige Grund, warum ich morgens aufstehe – und der einzige Grund, warum ich abends noch wach bleibe.</blockquote>
+        <cite>— La Poesia</cite>
+        </div>
+
+    <!-- AMBIENTE / GALERIE -->
+    <section id="ambiente">
+        <div class="container">
+            <div class="reveal" style="text-align: center;">
+                <span class="section-label">Il nostro spazio</span>
+                <h2 class="section-title">Unser Ambiente</h2>
+                <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Stukko, warmes Holz, gedimmtes Licht – bei uns trifft italienische Tradition auf modernes Design. Schauen Sie rein und lassen Sie sich inspirieren.</p>
+            </div>
+            <div class="gallery-grid reveal">
+                <div class="gallery-item tall">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=75" alt="Innenraum Café" loading="lazy">
+                    <div class="overlay"><span>Unser Innenraum</span></div>
+                    </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1445116573604-53a0c115b995?w=600&q=75" alt="Kaffeezubereitung" loading="lazy">
+                    <div class="overlay"><span>Kaffeezubereitung</span></div>
+                    </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1498804103079-a8856f38f0b90?w=600&q=75" alt="Terrasse" loading="lazy">
+                    <div class="overlay"><span>Unsere Terrasse</span></div>
+                    </div>
+                <div class="gallery-item wide">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=75" alt="Kaffee &amp; Kuchen" loading="lazy">
+                    <div class="overlay"><span>Kaffee &amp; Kuchen</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOURS -->
+    <section id="oeffnungszeiten">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Quando?</span>
+                <h2 class="section-title">Öffnungszeiten</h2>
+                <p class="section-subtitle">Wir freuen uns auf Sie. Kommen Sie zum Frühstück, zum Mittag oder einfach für einen Nachmittagskaffee.</p>
+            </div>
+            <div class="hours-wrapper reveal">
+                <div class="hours-card">
+                    <h3><i class="fas fa-clock icon"></i> Café</h3>
+                    <div class="hours-row"><span class="day">Montag</span><span class="time">08:00 – 19:00</span></div>
+                    <div class="hours-row"><span class="day">Dienstag</span><span class="time">08:00 – 19:00</span></div>
+                    <div class="hours-row"><span class="day">Mittwoch</span><span class="time">08:00 – 19:00</span></div>
+                    <div class="hours-row"><span class="day">Donnerstag</span><span class="time">08:00 – 19:00</span></div>
+                    <div class="hours-row"><span class="day">Freitag</span><span class="time">08:00 – 20:00</span></div>
+                    <div class="hours-row"><span class="day">Samstag</span><span class="time">09:00 – 20:00</span></div>
+                    <div class="hours-row"><span class="day">Sonntag</span><span class="time">10:00 – 18:00</span></div>
+                    <div class="hours-extra">
+                        <p><i class="fas fa-birthday-cake"></i> <strong>Sonntagsbrunch:</strong> Jeden Sonntag von 10:00–14:00 – unser beliebter italienischer Brunch mit Kaffee, frisch gepresstem Saft und einem Buffet aus herzhafte und süße Spezialitäten.</p>
+                    </div>
+                </div>
+                <div class="hours-card">
+                    <h3><i class="fas fa-concierge-bell"></i> Res &amp; Veranstaltungen</h3>
+                    <p> Sie möchten Ihren Geburtstag, ein Treffen oder eine kleine Feier bei uns ausrichten? Wir haben Platz für bis zu 25 Gäste.</p>
+                    <div class="hours-row"><span class="day">Kleine Events</span><span class="time">bis 15 Personen</span></div>
+                    <div class="hours-row"><span class="day">Große Events</span><span class="time">bis 25 Personen</span></div>
+                    <div class="hours-row"><span class="day">Kaffee-Workshops</span><span class="time">Auf Anfrage</span></div>
+                    <div class="hours-row"><span class="day">Catering</span><span class="time">Individuell</span></div>
+                    <div class="hours-extra">
+                        <p><strong>Kontakt:</strong> Schreiben Sie uns eine Mail an <strong>buongiorno@lapoesia-ka.de</strong> oder rufen Sie uns an unter <strong>0721 XXXXXXX</strong> – wir besprechen alles persönlich mit Ihnen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Dove siamo</span>
+                <h2 class="section-title">Kontakt &amp; Anfahrt</h2>
+                <p class="section-subtitle">Besuchen Sie uns in der Waldstraße 66 – im Herzen der Karlsruher Weststadt. Zu Fuß, mit dem Rad oder der Straßenbahn – einfach erreichbar.</p>
+            </div>
+            <div class="contact-grid reveal">
+                <div class="contact-info-cards">
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+                        <div><h4>Adresse</h4><p>Waldstraße 66, 76131 Karlsruhe</p></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-phone"></i></div>
+                        <div><h4>Telefon</h4><p><a href="tel:0721XXXXXXXX">0721 XXXXXXX</a></p></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                        <div><h4>E-Mail</h4><p><a href="mailto:buongiorno@lapoesia-ka.de">buongiorno@lapoesia-ka.de</a></p></div>
+                        </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fab fa-instagram"></i></div>
+                        <div><h4>Instagram</h4><p><a href="https://instagram.com/lapoesia.ka" target="_blank" rel="noopener">@lapoesia.ka</a></p></div>
+                        </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-tram"></i></div>
+                        <div><h4>Anfahrt</h4><p>Straßenbahn 2, 3 – Haltestelle „Waldstraße, 2 Minuten zu Fuß</p></div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2600!2d8.3943!3d49.0097!4m1!3m3!8m2!3d49.0097!4d8.3943" allowfullscreen="allowfullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="impressum">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">La <span>Poesia</span></div>
+                <p>Kaffeehaus &amp; Pasticceria. Ein Stück Italien im Herzen Karlsruhes. Waldstraße 66 – Ihr Ort für guten Kaffee und süße Momente.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/lapoesia.ka" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/lapoesia.ka" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/49721XXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#über-uns">Über Uns</a></li>
+                    <li><a href="#kaffee">Kaffee &amp; Tee</a></li>
+                    <li><a href="#kuchen">Kuchen</a></li>
+                    <li><a href="#ambiente">Ambiente</a></li>
+                    <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="#impressum">Impressum</a></li>
+                    <li><a href="#datenschutz">Datenschutz</a></li>
+                    <li><a href="#">AGB</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 La Poesia Karlsruhe. Alle Rechte vorbehalten.</p>
+            <p>Inhaberin: Sofia Marchetti | Waldstraße 66, 76131 Karlsruhe | Tel: 0721 XXXXXXX | buongiorno@lapoesia-ka.de</p>
+            <p style="color: var(--gold-light);">Fatto con <i class="fas fa-heart"></i> a Karlsruhe</p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Nach oben"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // LOADER
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 800);
+        });
+
+        // HAMBURGER MENU
+        var hamburger = document.querySelector('.hamburger');
+        var mobileMenu = document.querySelector('.mobile-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('open');
+            });
+            var mlinks = mobileMenu.querySelectorAll('a');
+            for (var i = 0; i < mlinks.length; i++) {
+                mlinks[i].addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('open');
+                });
+            }
+        }
+
+        // SCROLL REVEALS
+        var revealEls = document.querySelectorAll('.reveal');
+        var revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        for (var i =0; i < revealEls.length; i++) {
+            revealObserver.observe(revealEls[i]);
+        }
+
+        // BACK TO TOP
+        var backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // HIGHLIGHT TODAY IN HOURS
+        var dayNames = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+        var today = dayNames[new Date().getDay()];
+        var dayEls = document.querySelectorAll('.hours-row .day');
+        for (var i =0; i < dayEls.length; i++) {
+            if (dayEls[i].textContent.trim() === today) {
+                dayEls[i].classList.add('today-highlight');
+            }
+        }
+
+        // NAV SCROLL EFFECT
+        var lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            var nav = document.querySelector('nav');
+            var currentScroll = window.scrollY;
+            if (currentScroll > 200) {
+                nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.08)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

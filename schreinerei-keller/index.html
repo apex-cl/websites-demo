@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schreinerei Keller Pichi Mangold | Schreiner in Karlsruhe</title>
+  <meta name="description" content="Meisterschreinerei Keller Pichi Mangold in Karlsruhe - Individuelle Möbel, Restauration, Innenausbau und Kuechenbau seit Jahrzehnten.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --brown-dark: #2B170C;
+      --brown-mid: #4A2C17;
+      --brown-warm: #6B3A2A;
+      --orange-accent: #C67F42;
+      --orange-light: #D4956A;
+      --cream: #F5EDE0;
+      --cream-light: #FAF6F0;
+      --steel-dark: #1E1E1F;
+      --steel-mid: #2D2D2F;
+      --steel-light: #444446;
+      --white: #FFFFFF;
+      --text-primary: #F5EDE0;
+      --text-secondary: #B8A99A;
+      --text-dark: #2B170C;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      background: var(--steel-dark);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(198,127,66,0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(198,127,66,0); }
+    }
+    @keyframes grainShift {
+      0% { background-position: 0 0; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ========== TYPOGRAPHY ========== */
+    h1, h2, h3, h4, h5 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+
+    /* ========== NAVIGATION ========== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30,30,31,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198,127,66,0.15);
+      animation: fadeIn 1s ease;
+      transition: padding 0.3s ease, background 0.3s ease;
+    }
+    .navbar.scrolled {
+      padding: 0.8rem 2rem;
+      background: rgba(30,30,31,0.95);
+    }
+    .nav-brand {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--orange-accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-brand span { color: var(--cream); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--orange-accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-toggle { display: none; background: none; border: none; color: var(--cream); font-size: 1.5rem; cursor: pointer; }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--brown-dark);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(43,23,12,0.92) 0%, rgba(30,30,31,0.88) 100%),
+        url('https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 2rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--orange-accent);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: var(--orange-accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    .hero h1 {
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--orange-accent);
+    }
+    .hero-text {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.8s both;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--orange-accent);
+      color: var(--white);
+      border-color: var(--orange-accent);
+    }
+    .btn-primary:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(198,127,66,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+    .btn-outline:hover {
+      background: var(--cream);
+      color: var(--brown-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 5rem 2rem; }
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+    .section-label {
+      display: inline-block;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.75rem;
+      color: var(--orange-accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .section-label::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 2px;
+      background: var(--orange-accent);
+    }
+    .section-header h2 { color: var(--cream); margin-bottom: 1rem; }
+    .section-header p { color: var(--text-secondary); font-size: 1.05rem; }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--steel-mid);
+    }
+    .about-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-image {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .about-image:hover img { transform: scale(1.05); }
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--orange-accent);
+      border-radius: 8px;
+      transform: translate(15px, 15px);
+      z-index: -1;
+      transition: transform 0.3s;
+    }
+    .about-image:hover::after { transform: translate(8px, 8px); }
+    .about-content h2 { color: var(--cream); margin-bottom: 1.5rem; }
+    .about-content h2 em {
+      font-style: normal;
+      color: var(--orange-accent);
+    }
+    .about-text {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 1.2rem;
+      background: rgba(198,127,66,0.08);
+      border: 1px solid rgba(198,127,66,0.2);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    .stat-item:hover {
+      background: rgba(198,127,66,0.15);
+      transform: translateY(-3px);
+    }
+    .stat-number {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--orange-accent);
+      display: block;
+    }
+    .stat-text {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* ========== SERVICES ========== */
+    .services {
+      background: var(--steel-dark);
+    }
+    .services-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--steel-mid);
+      padding: 2.5rem 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(198,127,66,0.1);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange-accent), var(--orange-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(198,127,66,0.3);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(198,127,66,0.1);
+      border-radius: 12px;
+      color: var(--orange-accent);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s;
+    }
+    .service-card:hover .service-icon {
+      background: var(--orange-accent);
+      color: var(--white);
+    }
+    .service-card h3 {
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+      font-size: 1.15rem;
+    }
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ========== REFERENCES ========== */
+    .references {
+      background: var(--steel-mid);
+    }
+    .ref-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .ref-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .ref-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.3s;
+    }
+    .ref-card:hover img { transform: scale(1.08); filter: brightness(0.6); }
+    .ref-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(30,30,31,0.9) 0%, transparent 60%);
+      transition: opacity 0.3s;
+    }
+    .ref-overlay h3 { color: var(--cream); margin-bottom: 0.3rem; }
+    .ref-overlay p { color: var(--text-secondary); font-size: 0.9rem; }
+
+    /* ========== CONTACT / CTA ========== */
+    .contact {
+      background: var(--brown-dark);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1601058268499-e526400863c2?auto=format&fit=crop&w=1920&q=60') center/cover;
+      opacity: 0.08;
+    }
+    .contact-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .contact h2 { color: var(--cream); margin-bottom: 1rem; }
+    .contact p { color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 1.05rem; }
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .contact-item i {
+      color: var(--orange-accent);
+      font-size: 1.2rem;
+    }
+    .cta-button-pulse {
+      animation: pulseGold 2s infinite;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--brown-dark);
+      border-top: 1px solid rgba(198,127,66,0.15);
+      padding: 3rem 2rem 1.5rem;
+    }
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-brand { font-size: 1rem; display: inline-block; margin-bottom: 0.5rem; }
+    .footer-brand p { color: var(--text-secondary); font-size: 0.9rem; }
+    .footer h4 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.85rem;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--orange-accent); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(198,127,66,0.1);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .footer-bottom a { color: var(--text-secondary); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--orange-accent); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { max-height: 400px; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(30,30,31,0.98);
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(198,127,66,0.15);
+      }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+      .stat-number { font-size: 1.4rem; }
+      .contact-info { gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    /* ========== DECORATIVE ========== */
+    .wood-grain-divider {
+      height: 4px;
+      background: linear-gradient(90deg, var(--brown-dark), var(--orange-accent), var(--brown-dark));
+      opacity: 0.6;
+    }
+    .section-dark { background: var(--steel-dark); }
+    .section-mid { background: var(--steel-mid); }
+
+    /* ========== SCROLL TOP ========== */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 45px;
+      height: 45px;
+      background: var(--orange-accent);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 999;
+    }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover {
+      background: var(--orange-light);
+      transform: translateY(-3px);
+    }
+
+    /* ========== PHASES SECTION ========== */
+    .phases {
+      background: var(--steel-mid);
+    }
+    .phases-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .phase-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.5rem;
+      background: rgba(198,127,66,0.05);
+      border: 1px solid rgba(198,127,66,0.1);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    .phase-item:hover {
+      background: rgba(198,127,66,0.1);
+      border-color: rgba(198,127,66,0.25);
+    }
+    .phase-number {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange-accent);
+      opacity: 0.6;
+      line-height: 1;
+      min-width: 50px;
+    }
+    .phase-item h3 { color: var(--cream); margin-bottom: 0.3rem; }
+    .phase-item p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand">SCHREINEREI <span>KELLER</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#services">Leistungen</a></li>
+      <li><a href="#process">Ablauf</a></li>
+      <li><a href="#references">Referenzen</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menue oeffnen">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-award"></i> Meisterbetrieb seit 1987
+      </div>
+      <h1>Handwerk mit <em>Leidenschaft</em> und Präzision</h1>
+      <p class="hero-text">Wir fertigen individuelle Möbel, restaurieren wertvolle Stücke und gestalten Wohnräume, die Generationen bestehen. Meisterhafte Schreinerarbeit aus Karlsruhe.</p>
+      <div class="hero-buttons">
+        <a href="tel:0721XXXXXXX" class="btn btn-primary"><i class="fas fa-phone"></i> Jetzt anrufen</a>
+        <a href="#services" class="btn btn-outline"><i class="fas fa-hands-on-work"></i> Unsere Leistungen</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wood-grain-divider"></div>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about section-dark" id="about">
+    <div class="about-grid">
+      <div class="about-image reveal-left">
+        <img src="https://images.unsplash.com/photo-1601058268499-e526400863c2?auto=format&fit=crop&w=800&q=80" alt="Schreinermeister bei der Arbeit" loading="lazy">
+      </div>
+      <div class="about-content reveal-right">
+        <div class="section-label">Über uns</div>
+        <h2>Tradition trifft <em>Modernes Design</em></h2>
+        <p class="about-text">Seit 1987 verbinden wir traditionelles Schreinerhandwerk mit zeitgemaessem Design. Als Meisterbetrieb in Karlsruhe legen wir groessten Wert auf nachhaltige Materialien, praeszise Verarbeitung und eine persoenliche Beratung, die auf Ihre individuellen Wuensche eingeht.</p>
+        <p class="about-text">Pichi Mangold und das Team der Schreinerei Keller stehen für Qualitaet, Zuverlaessigkeit und ein Gespuer für das Material, das nur langjaehrige Erfahrung geben kann. Jedes Stueck, das unsere Werkstatt verlaesst, traegt unsere Handschrift.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-number">37+</span>
+            <span class="stat-text">Jahre Erfahrung</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1200+</span>
+            <span class="stat-text">Projekte</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-text">Meisterqualitaet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section class="services section-mid" id="services">
+    <div class="section-header reveal">
+      <div class="section-label">Leistungen</div>
+      <h2>Unser Handwerk, Ihr Vorteil</h2>
+      <p>Von der ersten Skizze bis zur fertigen Montage begleiten wir Sie durch alle Phasen Ihres Projekts.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <i class="fas fa-ruler-combined"></i>
+        </div>
+        <h3>Möbel nach Mass</h3>
+        <p>Individuell entworfene und gefertigte Möbel, die sich perfekt an Ihre Raeume anpassen. Vom Einbauschrank bis zum Esstisch – jedes Unikat wird in unserer Werkstatt hergestellt.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <i class="fas fa-history"></i>
+        </div>
+        <h3>Restauration</h3>
+        <p>Wir hauchen alten Möbelstuecken neues Leben ein. Fachgerechte Restauration von Antiquitaeten, Biedermeier-Möbeln und Familienstuecken mit Respekt vor der Originalsubstanz.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <h3>Innenausbau</h3>
+        <p>Kompletter Innenausbau von Privat- und Gewerbeobjekten. Bodenbelaege, Wandverkleidungen, Treppen und Tuerelemente – alles aus einer Hand.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h3>Kuechenbau</h3>
+        <p>Massgeschneiderte Kuechen, die Form und Funktion verbinden. Von der ergonomischen Arbeitsplanung bis zur Auswahl massiver Holzfronten beraten wir Sie umfassend.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESS ========== -->
+  <section class="phases section-dark" id="process">
+    <div class="section-header reveal">
+      <div class="section-label">Ablauf</div>
+      <h2>Erstberatung bis Schlussabnahme</h2>
+      <p>So entsteht Ihr neues Möbelstueck – in vier klaren Schritten.</p>
+    </div>
+    <div class="phases-grid">
+      <div class="phase-item reveal">
+        <span class="phase-number">01</span>
+        <div>
+          <h3>Erstgespraech & Beratung</h3>
+          <p>Wir nehmen uns Zeit, um Ihre Vorstellungen, Wuensche und Anforderungen an Raum und Material genau zu verstehen.</p>
+        </div>
+      </div>
+      <div class="phase-item reveal">
+        <span class="phase-number">02</span>
+        <div>
+          <h3>Entwurf & Planung</h3>
+          <p>Anhand Ihrer Vorgaben erstellen wir detaillierte Zeichnungen und 3D-Ansichten. Holzarten, Oberflaechen und Beschlaege werden gemeinsam ausgewaehlt.</p>
+        </div>
+      </div>
+      <div class="phase-item reveal">
+        <span class="phase-number">03</span>
+        <div>
+          <h3>Fertigung in unserer Werkstatt</h3>
+          <p>In unserer Meisterschreinerei wird Ihr Stueck mit hoechster Sorgfalt gefertigt – unter Einsatz moderner Maschinen und traditioneller Holzverbindungen.</p>
+        </div>
+      </div>
+      <div class="phase-item reveal">
+        <span class="phase-number">04</span>
+        <div>
+          <h3>Lieferung & Montage</h3>
+          <p>Professionelle Anlieferung und Montage bei Ihnen vor Ort mit sauberer Abnahme und Einweisung. Auf Wunsch mit Pflegehinweisen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== REFERENCES ========== -->
+  <section class="references section-mid" id="references">
+    <div class="section-header reveal">
+      <div class="section-label">Referenzen</div>
+      <h2>Ausgewaehlte Arbeiten</h2>
+      <p>Einen Einblick in unsere juingsten Projekte aus der Region Karlsruhe.</p>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-card reveal">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80" alt="Massgefertigte Einbaukueche" loading="lazy">
+        <div class="ref-overlay">
+          <h3>Eiche-Kueche, Karlsruhe-Durlach</h3>
+          <p>Massivholzkueche mit Arbeitsplatte aus Granit</p>
+        </div>
+      </div>
+      <div class="ref-card reveal">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Designer Sofa" loading="lazy">
+        <div class="ref-overlay">
+          <h3>Wohnzimmer-Einrichtung, Ettlingen</h3>
+          <p>Nussbaum-Regalwand mit integrierten LED-Leuchten</p>
+        </div>
+      </div>
+      <div class="ref-card reveal">
+        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=600&q=80" alt="Badezimmer Einbau" loading="lazy">
+        <div class="ref-overlay">
+          <h3>Badezimmer-Umbau, Bretten</h3>
+          <p>Feuchtraumtaugliche Schraenke aus Thermoesche</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wood-grain-divider"></div>
+
+  <!-- ========== CONTACT CTA ========== -->
+  <section class="contact" id="contact">
+    <div class="contact-content reveal">
+      <div class="section-label">Kontakt</div>
+      <h2>Lassen Sie uns Ihr Projekt starten</h2>
+      <p>Rufen Sie uns an oder kommen Sie in unsere Werkstatt. Wir freuen uns auf Ihre Anfrage und beraten Sie gerne persoenlich zu Ihrer Idee.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>0721 XXXXXXX</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>info@schreinerei-keller.de</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Karlsruhe</span>
+        </div>
+      </div>
+      <a href="tel:0721XXXXXXX" class="btn btn-primary cta-button-pulse"><i class="fas fa-phone-alt"></i> Jetzt anrufen &amp; Beratung vereinbaren</a>
+    </div>
+  </section>
+
+  <div class="wood-grain-divider"></div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="nav-brand">SCHREINEREI <span>KELLER</span> Pichi Mangold</a>
+        <p>Ihr Partner für meisterhafte Schreinerarbeit in Karlsruhe und Region. Individuelle Möbel, Innenausbau und Restauration aus einer Hand.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#about">Über uns</a></li>
+          <li><a href="#services">Leistungen</a></li>
+          <li><a href="#references">Referenzen</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul class="footer-links">
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutzerklaerung</a></li>
+          <li><a href="#">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Schreinerei Keller Pichi Mangold. Alle Rechte vorbehalten.</span>
+      <a href="#">Impressum</a>
+    </div>
+  </footer>
+
+  <!-- ========== SCROLL TOP ========== -->
+  <button class="scroll-top" id="scrollTop" aria-label="Nach oben scrollen">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // Navbar scroll behavior
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      navbar.classList.toggle('scrolled', currentScroll > 80);
+      lastScroll = currentScroll;
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      const isOpen = navLinks.classList.contains('open');
+      navToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    // Scroll reveal observer
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Scroll-to-top button
+    const scrollTopBtn = document.getElementById('scrollTop');
+    const scrollTopObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        scrollTopBtn.classList.toggle('visible', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    scrollTopObserver.observe(document.getElementById('hero'));
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Staggered animation for service cards
+    document.querySelectorAll('.services-grid .service-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.1}s`;
+    });
+    document.querySelectorAll('.ref-grid .ref-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.15}s`;
+    });
+    document.querySelectorAll('.phases-grid .phase-item').forEach((item, i) => {
+      item.style.transitionDelay = `${i * 0.1}s`;
+    });
+  </script>
+</body>
+</html>

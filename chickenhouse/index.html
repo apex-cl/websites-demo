@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHICKENHOUSE Karlsruhe | Burger, Chicken & mehr – Adenauerring 36</title>
+    <meta name="description" content="CHICKENHOUSE Karlsruhe – Saftige Burger, knuspriges Chicken und fette Sides direkt am Adenauerring 36. Komm vorbei oder bestell jetzt!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --yellow: #FFD600;
+            --red: #E53935;
+            --black: #0A0A0A;
+            --dark: #141414;
+            --gray: #1E1E1E;
+            --light-gray: #2A2A2A;
+            --white: #F5F5F5;
+            --muted: #9E9E9E;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        /* === LOADER === */
+        #loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        #loader .spinner {
+            width: 60px; height: 60px;
+            border: 4px solid var(--gray);
+            border-top: 4px solid var(--yellow);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* === NAV === */
+        nav {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--gray);
+            transform: translateY(-100%);
+            animation: slideDown 0.6s ease forwards 0.8s;
+        }
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+        nav .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        nav .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--yellow);
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+        nav .logo span {
+            color: var(--red);
+        }
+        nav .nav-links {
+            display: none;
+            gap: 32px;
+            list-style: none;
+        }
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+        nav .nav-links a:hover {
+            color: var(--yellow);
+        }
+        nav .cta-btn {
+            background: var(--red);
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        nav .cta-btn:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+        /* Hamburger */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 70px; left: 0;
+            width: 100%; height: calc(100vh - 70px);
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .mobile-menu a {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 3px;
+            transition: color 0.3s;
+        }
+        .mobile-menu a:hover {
+            color: var(--yellow);
+        }
+
+        @media (min-width: 768px) {
+            nav .nav-links { display: flex; }
+            .hamburger { display: none; }
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(10,10,10,0.85), rgba(20,20,20,0.9)),
+                url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1920&q=75') center/cover no-repeat;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1.2s;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            padding: 6px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            animation: pulse 2s ease infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(229, 57, 53, 0); }
+        }
+        .hero h1 {
+            font-size: clamp(56px, 12vw, 140px);
+            line-height: 0.95;
+            color: var(--yellow);
+            margin-bottom: 16px;
+        }
+        .hero h1 .outline {
+            -webkit-text-stroke: 2px var(--yellow);
+            color: transparent;
+        }
+        .hero .tagline {
+            font-size: clamp(16px, 3vw, 22px);
+            color: var(--muted);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--black);
+            padding: 14px 36px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 214, 0, 0.3);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 14px 36px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border: 2px solid var(--white);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards 2s;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .scroll-indicator span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--muted);
+        }
+        .scroll-indicator .arrow {
+            width: 20px; height: 20px;
+            border-right: 2px solid var(--yellow);
+            border-bottom: 2px solid var(--yellow);
+            transform: rotate(45deg);
+            animation: bounce 1.5s ease infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(8px); }
+        }
+
+        /* === SECTIONS COMMON === */
+        section {
+            padding: 80px 24px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--yellow);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(36px, 6vw, 64px);
+            color: var(--yellow);
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === ABOUT === */
+        #über-uns {
+            background: var(--dark);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        .about-image .img-tag {
+            position: absolute;
+            bottom: 16px; left: 16px;
+            background: var(--yellow);
+            color: var(--black);
+            padding: 6px 16px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .about-text p {
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: #D0D0D0;
+        }
+        .about-text .highlight {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 32px;
+        }
+        .stat-card {
+            background: var(--gray);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-card .number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            color: var(--yellow);
+        }
+        .stat-card .label {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        @media (min-width: 768px) {
+            .about-grid { grid-template-columns: 1fr 1fr; }
+            .about-stats { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* === MENU === */
+        #speisekarte {
+            background: var(--black);
+        }
+        .menu-tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .menu-tab {
+            padding: 10px 24px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--gray);
+            color: var(--muted);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .menu-tab.active, .menu-tab:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+        .menu-category {
+            display: none;
+        }
+        .menu-category.active {
+            display: block;
+            animation: fadeInMenu 0.4s ease;
+        }
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        .menu-item {
+            background: var(--gray);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 0; height: 3px;
+            background: var(--yellow);
+            transition: width 0.4s ease;
+        }
+        .menu-item:hover::after {
+            width: 100%;
+        }
+        .menu-item:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+        .menu-item-img {
+            width: 80px; height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .menu-item-info {
+            flex: 1;
+        }
+        .menu-item-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+        .menu-item-desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+        .menu-item-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            color: var(--yellow);
+            white-space: nowrap;
+            align-self: flex-start;
+            margin-top: 4px;
+        }
+        .menu-item-tag {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            padding: 2px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+        @media (min-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* === HOURS === */
+        #oeffnungszeiten {
+            background: var(--dark);
+        }
+        .hours-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .hours-card {
+            background: var(--gray);
+            border-radius: 12px;
+            padding: 40px;
+            border: 1px solid var(--light-gray);
+        }
+        .hours-card h3 {
+            font-size: 32px;
+            color: var(--yellow);
+            margin-bottom: 24px;
+        }
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+        .hours-row .day {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .hours-row .time {
+            color: var(--yellow);
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .hours-row .closed {
+            color: var(--red);
+            font-weight: 600;
+        }
+        .today-highlight {
+            color: var(--yellow);
+        }
+        .hours-extra {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(255, 214, 0, 0.08);
+            border-radius: 8px;
+            border-left: 4px solid var(--yellow);
+        }
+        .hours-extra p {
+            font-size: 14px;
+            color: #D0D0D0;
+        }
+        .hours-extra strong {
+            color: var(--yellow);
+        }
+        @media (min-width: 768px) {
+            .hours-wrapper { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* === KONTAKT === */
+        #kontakt {
+            background: var(--black);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .contact-map {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 300px;
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(80%) invert(92%) contrast(83%);
+        }
+        .contact-info-cards {
+            display: grid;
+            gap: 16px;
+        }
+        .contact-card {
+            background: var(--gray);
+            padding: 24px;
+            border-radius: 12px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+        .contact-card:hover {
+            background: var(--light-gray);
+            transform: translateX(4px);
+        }
+        .contact-card .icon-circle {
+            width: 48px; height: 48px;
+            background: var(--yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .contact-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .contact-card p {
+            font-size: 15px;
+            color: var(--muted);
+        }
+        .contact-card a {
+            color: var(--yellow);
+            text-decoration: none;
+        }
+        @media (min-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid var(--gray);
+            padding: 60px 24px 32px;
+        }
+        .footer-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            color: var(--yellow);
+            letter-spacing: 3px;
+        }
+        .footer-brand .logo span { color: var(--red); }
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 8px;
+            max-width: 300px;
+        }
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .footer-social a {
+            width: 40px; height: 40px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        .footer-social a:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+        .footer-links h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--yellow);
+        }
+        @media (min-width: 768px) {
+            .footer-top {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid var(--gray);
+            padding-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* === ORDER BANNER === */
+        .order-banner {
+            background: var(--red);
+            padding: 60px 24px;
+            text-align: center;
+        }
+        .order-banner h2 {
+            font-size: clamp(32px, 5vw, 52px);
+            color: white;
+            margin-bottom: 16px;
+        }
+        .order-banner p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 24px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .order-banner .btn-primary {
+            background: var(--yellow);
+            color: var(--black);
+        }
+        .order-banner .btn-primary:hover {
+            background: var(--white);
+        }
+
+        /* === BACK TO TOP === */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px; right: 24px;
+            width: 48px; height: 48px;
+            background: var(--yellow);
+            color: var(--black);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+            border-radius: 8px;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">CHICKEN<span>HOUSE</span></a>
+            <ul class="nav-links">
+                <li><a href="#über-uns">Über Uns</a></li>
+                <li><a href="#speisekarte">Speisekarte</a></li>
+                <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+            <a href="tel:0721XXXXXXXX" class="cta-btn"><i class="fas fa-phone"></i> Anrufen</a>
+            <button class="hamburger" aria-label="Menü öffnen">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu">
+        <a href="#über-uns">Über Uns</a>
+        <a href="#speisekarte">Speisekarte</a>
+        <a href="#oeffnungszeiten">Öffnungszeiten</a>
+        <a href="#kontakt">Kontakt</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Jetzt neu in Karlsruhe</div>
+            <h1><span class="outline">THE</span><br>CHICKENHOUSE</h1>
+            <p class="tagline">Burger. Chicken. kein Blablabullshit.<br>Das beste Fressen in Karlsruhe – direkt am Adenauerring.</p>
+            <div class="hero-buttons">
+                <a href="#speisekarte" class="btn-primary">
+                    <i class="fas fa-utensils"></i> Speisekarte entdecken
+                </a>
+                <a href="tel:0721XXXXXXXX" class="btn-secondary">
+                    <i class="fas fa-phone"></i> Bestellen: 0721 XXXXXXX
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="über-uns">
+        <div class="container">
+            <div class="about-grid reveal">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=75" alt="CHICKENHOUSE Restaurant in Karlsruhe" loading="lazy">
+                    <div class="img-tag"><i class="fas fa-fire"></i> Seit 2023</div>
+                </div>
+                <div class="about-text">
+                    <span class="section-label">Wer wir sind</span>
+                    <h2 class="section-title">ECHTER GESCHMACK.<br>KEIN SCHEISS.</h2>
+                    <p>Das <span class="highlight">CHICKENHOUSE</span> ist aus einer einfachen Idee entstanden: Karlsruher Studenten, Azubis und alle, die Bock auf richtig gutes Essen haben, verdienen mehr als den üblichen Fast-Food-Einheitsbrei.</p>
+                    <p>Unsere Burger werden täglich frisch zubereitet, das Chicken kommt knusprig-frisch aus der Pfanne, und unsere Saucen hausgemacht – weil wir selbst den Quatsch mit Fertigkram nicht mehr hören konnten.</p>
+                    <p>Komm vorbei am <span class="highlight">Adenauerring 36</span> – mitten im Studentenleben von Karlsruhe. Chill die Location, bestell was, und genieß.</p>
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="number">50+</div>
+                            <div class="label">Gerichte</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">4.8</div>
+                            <div class="label">Google Rating</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">10k+</div>
+                            <div class="label">Zufriedene Gäste</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">365</div>
+                            <div class="label">Tage im Jahr</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="speisekarte">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Was gibt's?</span>
+                <h2 class="section-title">DIE SPEISEKARTE</h2>
+                <p class="section-subtitle">Von saftigen Burgern über knuspriges Chicken bis zu Sides, die dich weinen lassen – hier ist für jeden was dabei.</p>
+            </div>
+
+            <!-- TABS -->
+            <div class="menu-tabs reveal">
+                <button class="menu-tab active" data-tab="burger"><i class="fas fa-burger"></i> Burger</button>
+                <button class="menu-tab" data-tab="chicken"><i class="fas fa-drumstick-bite"></i> Chicken</button>
+                <button class="menu-tab" data-tab="sides"><i class="fas fa-dice"></i> Sides</button>
+                <button class="menu-tab" data-tab="drinks"><i class="fas fa-glass-water"></i> Drinks</button>
+            </div>
+
+            <!-- BURGERS -->
+            <div class="menu-category active" id="tab-burger">
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&q=75" alt="Classic Smash Burger" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Classic Smash</div>
+                            <div class="menu-item-desc">Double Smash Patty, Cheddar, karamellisierte Zwiebeln, Pickles, House Sauce</div>
+                            <div class="menu-item-tag">Bestseller</div>
+                        </div>
+                        <div class="menu-item-price">€8.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=300&q=75" alt="BBQ Bacon Beast" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">BBQ Bacon Beast</div>
+                            <div class="menu-item-desc">180g Pattie, Bacon, Jalapeños, Onion Rings, Cheddar, smoky BBQ-Sauce</div>
+                        </div>
+                        <div class="menu-item-price">€10.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=300&q=75" alt="Chicken Crunch Burger" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Chicken Crunch</div>
+                            <div class="menu-item-desc">Knuspriges Chickenfilet, Cole Slaw, Spicy Mayo, eingelegte Gurken</div>
+                            <div class="menu-item-tag">Neu</div>
+                        </div>
+                        <div class="menu-item-price">€9.50</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=300&q=75" alt="Veggie Greenhouse" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Veggie Greenhouse</div>
+                            <div class="menu-item-desc">Halloumi-Pattie, Avocado, Tomate, Rucola, Sriracha-Aioli</div>
+                        </div>
+                        <div class="menu-item-price">€9.20</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=300&q=75" alt="Triple Wrecker" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Triple Wrecker</div>
+                            <div class="menu-item-desc">Triple Patty, dreifach Cheddar, Bacon, Haus-Sauce – für die ganz Hungrigen</div>
+                            <div class="menu-item-tag">Challenge</div>
+                        </div>
+                        <div class="menu-item-price">€14.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=300&q=75" alt="Truffle Swiss" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Truffle Swiss</div>
+                            <div class="menu-item-desc">180g Patty, Schweizer Käse, Trüffel-Mayo, Röstzwiebeln, Rucola</div>
+                        </div>
+                        <div class="menu-item-price">€11.90</div>
+                    </div>
+                </div>
+                <div class="reveal" style="text-align: center; margin-top: 32px;">
+                    <a href="tel:0721XXXXXXXX" class="btn-primary"><i class="fas fa-fire"></i> Jetzt bestellen</a>
+                </div>
+            </div>
+
+            <!-- CHICKEN -->
+            <div class="menu-category" id="tab-chicken">
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=300&q=75" alt="Crispy Wings" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Crispy Wings (6 Stk.)</div>
+                            <div class="menu-item-desc">Knusprige Chicken Wings, wählbar: Buffalo, BBQ, Honey Chili, Garlic Parmesan</div>
+                            <div class="menu-item-tag">Bestseller</div>
+                        </div>
+                        <div class="menu-item-price">€7.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb44?w=300&q=75" alt="Chicken Strips" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Chicken Strips (5 Stk.)</div>
+                            <div class="menu-item-desc">Gold-braune Chicken-Stripes, mit Dip nach Wahl</div>
+                        </div>
+                        <div class="menu-item-price">€6.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1606755456206-b22847481210?w=300&q=75" alt="Spicy Chicken Tenders" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Hot &amp; Spicy Tenders</div>
+                            <div class="menu-item-desc">Extra scharf panierte Tenders, mit Sour Cream &amp; Ranch</div>
+                            <div class="menu-item-tag">Feuer</div>
+                        </div>
+                        <div class="menu-item-price">€7.50</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=300&q=75" alt="Chicken Box" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Chicken Box</div>
+                            <div class="menu-item-desc">10 Chicken Pieces, 2 Saucen, 2 Dip – perfekt zum Teilen (oder auch nicht)</div>
+                        </div>
+                        <div class="menu-item-price">€12.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e4?w=300&q=75" alt="Nugget Party" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Nugget Box (20 Stk.)</div>
+                            <div class="menu-item-desc">20 saftige Chicken Nuggets, mit 3 Dip-Saucen</div>
+                            <div class="menu-item-tag">Beliebt</div>
+                        </div>
+                        <div class="menu-item-price">€9.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1569691899455-88464f6d10a3?w=300&q=75" alt="Chicken Wrap" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Chicken Wrap</div>
+                            <div class="menu-item-desc">Knuspriges Chicken, frischer Salat, Tomaten, Mayo im weichen Tortilla</div>
+                        </div>
+                        <div class="menu-item-price">€7.90</div>
+                    </div>
+                </div>
+                <div class="reveal" style="text-align: center; margin-top: 32px;">
+                    <a href="tel:0721XXXXXXXX" class="btn-primary"><i class="fas fa-fire"></i> Jetzt bestellen</a>
+                </div>
+            </div>
+
+            <!-- SIDES -->
+            <div class="menu-category" id="tab-sides">
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=300&q=75" alt="Loaded Fries" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Loaded Fries</div>
+                            <div class="menu-item-desc">Fries mit Käsesauce, Bacon-Schmand, Frühlingszwiebeln</div>
+                            <div class="menu-item-tag">Bestseller</div>
+                        </div>
+                        <div class="menu-item-price">€5.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1529589510304-b7e994a92f60?w=300&q=75" alt="Süßkartoffel Fries" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Sweet Potato Fries</div>
+                            <div class="menu-item-desc">Knusprige Süßkartoffel-Fries, mit Honey-Mustard-Dip</div>
+                        </div>
+                        <div class="menu-item-price">€4.50</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd2f941?w=300&q=75" alt="Onion Rings" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Onion Rings</div>
+                            <div class="menu-item-desc">Dicke knusprige Zwiebelringe, mit Ranch-Dip</div>
+                        </div>
+                        <div class="menu-item-price">€4.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1621293954908-907159247fc8?w=300&q=75" alt="Mozzarella Sticks" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Mozzarella Sticks (4 Stk.)</div>
+                            <div class="menu-item-desc">Käseüberzogen und frittiert, mit Marinara-Sauce</div>
+                        </div>
+                        <div class="menu-item-price">€5.50</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e4?w=300&q=75" alt="Mac & Cheese" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Mac &amp; Cheese</div>
+                            <div class="menu-item-desc">Cremiger Mac &amp; Cheese, überbacken mit Cheddar-Kruste</div>
+                        </div>
+                        <div class="menu-item-price">€5.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=300&q=75" alt="Coleslaw" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Haus-Coleslaw</div>
+                            <div class="menu-item-desc">Frischer Krautsalat im cremigen Dressing, selbstgemacht</div>
+                        </div>
+                        <div class="menu-item-price">€2.90</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DRINKS -->
+            <div class="menu-category" id="tab-drinks">
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=300&q=75" alt="Milkshakes" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">House Milkshake</div>
+                            <div class="menu-item-desc">Vanille, Schoko, Erdbeer oder Oreo – dick, cremig, legendär</div>
+                            <div class="menu-item-tag">Empfehlung</div>
+                        </div>
+                        <div class="menu-item-price">€4.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?w=300&q=75" alt="Softdrinks" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Softdrinks</div>
+                            <div class="menu-item-desc">Coca-Cola, Fanta, Sprite, Mezzo-Mix – 0.4l</div>
+                        </div>
+                        <div class="menu-item-price">€2.50</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1527960471264-932f39eb5846?w=300&q=75" alt="Kombucha" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Limonaden (Hausgemacht)</div>
+                            <div class="menu-item-desc">Ingwer-Zitrone, Holunderblüte, Maracuja-Minze – frisch gepresst</div>
+                        </div>
+                        <div class="menu-item-price">€3.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1581006852813-c1b489ed7251?w=300&q=75" alt="Iced Tea" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Ice Tea</div>
+                            <div class="menu-item-desc">Pfirsich, Zitrone oder Mango – selbst gezuckert, extra kalt</div>
+                        </div>
+                        <div class="menu-item-price">€2.90</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=300&q=75" alt="Wasser" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Wasser</div>
+                            <div class="menu-item-desc">Still oder spritzig – 0.5l</div>
+                        </div>
+                        <div class="menu-item-price">€2.00</div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://images.unsplash.com/photo-1544145127-144f4a9c8d02?w=300&q=75" alt="Bier" class="menu-item-img" loading="lazy">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Bier vom Fass</div>
+                            <div class="menu-item-desc">Karlsruher Lokalpatriot – Krombacher/Pils – 0.4l</div>
+                        </div>
+                        <div class="menu-item-price">€3.90</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER BANNER -->
+    <div class="order-banner reveal">
+        <div class="container">
+            <h2>HUNGER GEKOMMEN?</h2>
+            <p>Ruf an, bestell ab, oder komm direkt vorbei. Wir machen alles frisch für dich.</p>
+            <a href="tel:0721XXXXXXXX" class="btn-primary"><i class="fas fa-phone"></i> Jetzt bestellen: 0721 XXXXXXX</a>
+        </div>
+    </div>
+
+    <!-- HOURS -->
+    <section id="oeffnungszeiten">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Wann?</span>
+                <h2 class="section-title">ÖFFNUNGSZEITEN</h2>
+                <p class="section-subtitle">Wir sind 7 Tage die Woche für dich da. Auch an Feiertagen – außer Weihnachten, da chillen wir auch.</p>
+            </div>
+            <div class="hours-wrapper reveal">
+                <div class="hours-card">
+                    <h3><i class="fas fa-clock"></i> KÜCHENÖFFNUNGSZEITEN</h3>
+                    <div class="hours-row">
+                        <span class="day">Montag</span>
+                        <span class="time">11:00 – 22:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Dienstag</span>
+                        <span class="time">11:00 – 22:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Mittwoch</span>
+                        <span class="time">11:00 – 22:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Donnerstag</span>
+                        <span class="time">11:00 – 22:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Freitag</span>
+                        <span class="time">11:00 – 23:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Samstag</span>
+                        <span class="time">12:00 – 23:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Sonntag</span>
+                        <span class="time">12:00 – 21:00</span>
+                    </div>
+                    <div class="hours-extra">
+                        <p><i class="fas fa-info-circle"></i> <strong>Letzte Bestellung</strong> 30 Minuten vor Schließung. Feiertage: Geöffnet mit verkürzten Zeiten (12:00–20:00).</p>
+                    </div>
+                </div>
+                <div class="hours-card">
+                    <h3><i class="fas fa-motorcycle"></i> LIEFERSERVICE</h3>
+                    <p style="color: #D0D0D0; margin-bottom: 16px;">Wir liefern in ganz Karlsruhe und Umgebung. Kostenlos ab €25 Bestellwert!</p>
+                    <div class="hours-row">
+                        <span class="day">Liefergebiet</span>
+                        <span class="time">bis 5 km</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Liefergebühr</span>
+                        <span class="time">€2.90</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Gratis Lieferung</span>
+                        <span class="time">ab €25</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Lieferzeit</span>
+                        <span class="time">ca. 30–45 Min.</span>
+                    </div>
+                    <div class="hours-extra">
+                        <p><strong>Catering?</strong> Du planst ne Party, Klausurfeier oder Geburtstarg? Wir machen euch ein Angebot – melde dich einfach per Telefon oder Instagram!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Finde uns</span>
+                <h2 class="section-title">KONTAKT &amp; ANFAHRT</h2>
+                <p class="section-subtitle">Besuch uns direkt am Adenauerring 36 – mitten in Karlsruhe. Parken, Fahrrad oder ÖPNV, alles easy.</p>
+            </div>
+            <div class="contact-grid reveal">
+                <div class="contact-info-cards">
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Adenauerring 36, 76131 Karlsruhe</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p><a href="tel:0721XXXXXXXX">0721 XXXXXXX</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>E-Mail</h4>
+                            <p><a href="mailto:info@chickenhouse-ka.de">info@chickenhouse-ka.de</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fab fa-instagram"></i></div>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p><a href="https://instagram.com/chickenhouse.ka" target="_blank">@chickenhouse.ka</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon-circle"><i class="fas fa-bicycle"></i></div>
+                        <div>
+                            <h4>Anfahrt</h4>
+                            <p>Straßenbahn 2, 3 – Haltestelle „Adenauerring", 1 Minute zu Fuß</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2600!2d8.4037!3d49.0069!4m4!3m3!8m2!3d49.0069!4d8.4037" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">CHICKEN<span>HOUSE</span></div>
+                <p>Das beste Fast-Food in Karlsruhe. Fresh, ehrlich, ohne Schnick-Schnack. Adenauerring 36 – wart nicht, kommt vorbei!</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/chickenhouse.ka" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/@chickenhouse.ka" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://facebook.com/chickenhouse.ka" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/49721XXXXXXX" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#über-uns">Über Uns</a></li>
+                    <li><a href="#speisekarte">Speisekarte</a></li>
+                    <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="#impressum">Impressum</a></li>
+                    <li><a href="#datenschutz">Datenschutz</a></li>
+                    <li><a href="#">AGB</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" id="impressum">
+            <p>&copy; 2025 CHICKENHOUSE Karlsruhe. Alle Rechte vorbehalten.</p>
+            <p>Inhaber: Max Mustermann | Adenauerring 36, 76131 Karlsruhe | Tel: 0721 XXXXXXX | info@chickenhouse-ka.de</p>
+            <p style="color: var(--yellow);">Made with <i class="fas fa-fire"></i> in Karlsruhe</p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Nach oben">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // LOADER
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 600);
+        });
+
+        // HAMBURGER MENU
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // MENU TABS
+        const tabs = document.querySelectorAll('.menu-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+                document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+
+                // Re-trigger reveals newly active tab
+                setTimeout(() => {
+                    document.querySelectorAll('.menu-category.active .reveal').forEach(el => {
+                        if (!el.classList.contains('visible')) {
+                            el.classList.add('visible');
+                        }
+                    });
+                }, 50);
+            });
+        });
+
+        // SCROLL REVEALS
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // BACK TO TOP
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // HIGHLIGHT TODAY IN HOURS
+        const dayNames = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+        const today = dayNames[new Date().getDay()];
+        document.querySelectorAll('.hours-row .day').forEach(el => {
+            if (el.textContent.trim() === today) {
+                el.classList.add('today-highlight');
+            }
+        });
+
+        // NAV SCROLL EFFECT
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.scrollY;
+            if (currentScroll > 200) {
+                nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

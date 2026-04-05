@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ristorante Pizzahaus Oststadt | Italienisch essen in Karlsruhe</title>
+  <meta name="description" content="Echtes italienisches Essen in Karlsruhe. Frische Pasta, Steinofenpizza und hausgemachte Gerichte im Herzen der Oststadt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --rosso: #7B1F22;
+      --rosso-deep: #5C1518;
+      --rosso-light: #9E2C2F;
+      --oro: #C4973B;
+      --oro-light: #DBB060;
+      --oro-pale: #F0D99B;
+      --crema: #FFF8EE;
+      --crema-warm: #FAF0E0;
+      --bianco: #FFFFFF;
+      --nero: #1A1212;
+      --nero-warm: #2B1F1A;
+      --grigio: #8A7F7F;
+      --grigio-light: #A89E9E;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 400;
+      background: var(--nero);
+      color: var(--crema);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes revealGold {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes floatGold {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(123,31,34,0.4); }
+      50% { box-shadow: 0 0 0 15px rgba(123,31,34,0); }
+    }
+    @keyframes borderGlow {
+      0% { border-color: rgba(196,151,59,0.2); }
+      50% { border-color: rgba(196,151,59,0.6); }
+      100% { border-color: rgba(196,151,59,0.2); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ========== TYPOGRAPHY ========== */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.25;
+    }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+
+    /* ========== NAVIGATION ========== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26,18,18,0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(196,151,59,0.15);
+      animation: fadeIn 1s ease;
+      transition: all 0.4s ease;
+    }
+    .navbar.scrolled {
+      padding: 0.8rem 2rem;
+      background: rgba(26,18,18,0.96);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--oro);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-brand .brand-sub {
+      display: block;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--grigio-light);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--grigio-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.3s;
+      position: relative;
+      letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--oro); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--crema); font-size: 1.5rem; cursor: pointer; }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(92,21,24,0.65) 0%, rgba(26,18,18,0.85) 60%),
+        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1920&q=80') center/cover;
+      z-index: 1;
+      animation: fadeIn 2s ease;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 150px;
+      background: linear-gradient(to top, var(--nero), transparent);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+      padding: 2rem;
+      text-align: center;
+    }
+    .hero-accent {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oro);
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    .hero h1 {
+      color: var(--crema);
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      animation: fadeInUp 0.8s ease 0.4s both;
+      text-shadow: 0 3px 20px rgba(0,0,0,0.5);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--oro);
+    }
+    .hero-text {
+      font-size: 1.15rem;
+      color: rgba(255,248,238,0.75);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.8s both;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.2rem;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      border: 2px solid transparent;
+      letter-spacing: 0.05em;
+    }
+    .btn-oro {
+      background: var(--oro);
+      color: var(--nero);
+      border-color: var(--oro);
+    }
+    .btn-oro:hover {
+      background: var(--oro-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(196,151,59,0.35);
+    }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--crema);
+      border-color: rgba(255,248,238,0.4);
+    }
+    .btn-outline-light:hover {
+      border-color: var(--crema);
+      background: rgba(255,248,238,0.1);
+      transform: translateY(-3px);
+    }
+    .btn-rosso {
+      background: var(--rosso-deep);
+      color: var(--crema);
+      border-color: var(--rosso);
+    }
+    .btn-rosso:hover {
+      background: var(--rosso);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(123,31,34,0.3);
+    }
+    .btn-pulse { animation: pulseRed 2.5s infinite; }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 5rem 2rem; }
+    .section-divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--oro), transparent);
+      opacity: 0.4;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+    .section-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--oro);
+      margin-bottom: 0.8rem;
+    }
+    .section-header h2 { color: var(--crema); margin-bottom: 1rem; }
+    .section-header p { color: var(--grigio-light); font-size: 1.05rem; }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .ornament span {
+      width: 60px;
+      height: 1px;
+      background: var(--oro);
+      opacity: 0.5;
+    }
+    .ornament i {
+      color: var(--oro);
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--nero);
+    }
+    .about-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-images {
+      display: grid;
+      gap: 1rem;
+      position: relative;
+    }
+    .about-image-main img, .about-image-small img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+      transition: transform 0.6s ease;
+    }
+    .about-image-main {
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .about-image-main:hover img { transform: scale(1.04); }
+    .about-image-small {
+      position: absolute;
+      bottom: -30px;
+      right: -10px;
+      width: 55%;
+      aspect-ratio: 1/1;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 3px solid var(--oro);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .about-image-small:hover img { transform: scale(1.06); }
+    .about-text h2 { color: var(--crema); margin-bottom: 1.2rem; }
+    .about-text h2 em {
+      font-style: italic;
+      color: var(--oro);
+    }
+    .about-text p {
+      color: var(--grigio-light);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--crema);
+      font-size: 0.95rem;
+    }
+    .about-feature i {
+      color: var(--oro);
+      width: 20px;
+      text-align: center;
+    }
+
+    /* ========== HIGHLIGHTS ========== */
+    .highlights {
+      background: var(--nero-warm);
+    }
+    .highlights-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .highlight-item {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .highlight-item i {
+      font-size: 2rem;
+      color: var(--oro);
+      margin-bottom: 1rem;
+    }
+    .highlight-item h3 {
+      color: var(--crema);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .highlight-item p {
+      color: var(--grigio-light);
+      font-size: 0.9rem;
+    }
+
+    /* ========== MENU ========== */
+    .menu {
+      background: var(--nero);
+    }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .menu-tab {
+      padding: 0.7rem 1.5rem;
+      background: none;
+      border: 1px solid rgba(196,151,59,0.2);
+      border-radius: 50px;
+      color: var(--grigio-light);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.05em;
+    }
+    .menu-tab:hover {
+      border-color: var(--oro);
+      color: var(--oro);
+    }
+    .menu-tab.active {
+      background: var(--oro);
+      color: var(--nero);
+      border-color: var(--oro);
+    }
+    .menu-category {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: fadeInUp 0.5s ease;
+    }
+    .menu-category.active { display: block; }
+    .menu-category-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--oro);
+      margin-bottom: 2.5rem;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1rem 2.5rem;
+    }
+    .menu-item {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(196,151,59,0.08);
+      transition: all 0.3s ease;
+    }
+    .menu-item:hover {
+      background: rgba(196,151,59,0.03);
+      padding-left: 0.5rem;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--crema);
+    }
+    .menu-item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--oro);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .menu-item-desc {
+      color: var(--grigio-light);
+      font-size: 0.9rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .menu-item-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.4rem;
+    }
+    .tag-popular { background: var(--rosso); color: var(--crema); }
+    .tag-chef { background: var(--oro); color: var(--nero); }
+    .tag-veggie { background: #3d6b3d; color: var(--crema); }
+    .tag-new { background: var(--oro-light); color: var(--nero); }
+
+    /* ========== HOURS ========== */
+    .hours {
+      background: var(--rosso-deep);
+      position: relative;
+      overflow: hidden;
+    }
+    .hours::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=60') center/cover;
+      opacity: 0.1;
+    }
+    .hours-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(196,151,59,0.15);
+      transition: background 0.3s;
+    }
+    .hours-table tr:hover { background: rgba(196,151,59,0.05); }
+    .hours-table td {
+      padding: 0.9rem 0.5rem;
+      color: var(--crema-warm);
+      font-size: 1rem;
+    }
+    .hours-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+    .hours-table td:last-child { text-align: right; }
+    .hours-note {
+      color: var(--oro-pale);
+      font-style: italic;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* ========== CONTACT CTA ========== */
+    .contact-cta {
+      background: var(--nero-warm);
+      text-align: center;
+      position: relative;
+    }
+    .contact-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .contact-cta h2 { color: var(--crema); margin-bottom: 1rem; }
+    .contact-cta p { color: var(--grigio-light); margin-bottom: 2.5rem; font-size: 1.05rem; }
+    .contact-details {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .contact-detail {
+      text-align: center;
+    }
+    .contact-detail i {
+      color: var(--oro);
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .contact-detail span {
+      color: var(--crema);
+      font-size: 1rem;
+      display: block;
+    }
+    .contact-detail small {
+      color: var(--grigio-light);
+      font-size: 0.85rem;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--nero-deep, #140e0a);
+      border-top: 1px solid rgba(196,151,59,0.15);
+      padding: 3rem 2rem 1.5rem;
+    }
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-brand {
+      font-size: 1.1rem;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand p {
+      color: var(--grigio);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .footer h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--crema);
+      margin-bottom: 1rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a {
+      color: var(--grigio);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--oro); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(196,151,59,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--grigio);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom a {
+      color: var(--grigio);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-bottom a:hover { color: var(--oro); }
+
+    /* ========== SCROLL TOP ========== */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      background: var(--oro);
+      color: var(--nero);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 999;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover {
+      background: var(--oro-light);
+      transform: translateY(-4px);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .about-image-small { display: none; }
+      .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(26,18,18,0.98);
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        border-bottom: 1px solid rgba(196,151,59,0.15);
+      }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .hero h1 { font-size: 2rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 280px; justify-content: center; }
+      .highlights-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .contact-details { gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      section { padding: 4rem 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand">
+      Pizzahaus Oststadt
+      <span class="brand-sub">Ristorante &middot; Pizzeria</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#menu">Speisekarte</a></li>
+      <li><a href="#hours">Oeffnungszeiten</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+      <li><a href="tel:+49721XXXXXXX" class="btn btn-oro" style="padding: 0.5rem 1.2rem; font-size: 0.8rem;"><i class="fas fa-phone"></i> Reservieren</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menue oeffnen">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="hero-accent"><i class="fas fa-utensils"></i> Benvenuti a casa</span>
+      <h1>Echte italienische <em>Kueche</em> im Herzen der Oststadt</h1>
+      <p class="hero-text">Frische Pasta, Pizza aus dem Steinofen und die besten Rezepte Italiens — liebevoll zubereitet von unserer Familie für Ihre Familie.</p>
+      <div class="hero-buttons">
+        <a href="tel:+49721XXXXXXX" class="btn btn-oro btn-pulse"><i class="fas fa-phone-alt"></i> Tisch reservieren</a>
+        <a href="#menu" class="btn btn-outline-light"><i class="fas fa-book-open"></i> Speisekarte ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HIGHLIGHTS ========== -->
+  <section class="highlights" style="padding: 3.5rem 2rem;">
+    <div class="highlights-grid">
+      <div class="highlight-item reveal">
+        <i class="fas fa-fire-burner"></i>
+        <h3>Steinofen</h3>
+        <p>Echte Pizza napoletana bei 400 Grad</p>
+      </div>
+      <div class="highlight-item reveal">
+        <i class="fas fa-leaf"></i>
+        <h3>Frische Zutaten</h3>
+        <p>Taeglich frische Produkte vom Markt</p>
+      </div>
+      <div class="highlight-item reveal">
+        <i class="fas fa-wine-glass"></i>
+        <h3>Weinauswahl</h3>
+        <p>Erlesene Weine aus ganz Italien</p>
+      </div>
+      <div class="highlight-item reveal">
+        <i class="fas fa-music"></i>
+        <h3>Live-Musik</h3>
+        <p>Jeden Freitag akustische Abende</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-images reveal-left">
+        <div class="about-image-main">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Italienisches Restaurant Innenraum" loading="lazy">
+        </div>
+        <div class="about-image-small">
+          <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?auto=format&fit=crop&w=500&q=80" alt="Frische Pasta wird zubereitet" loading="lazy">
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="ornament">
+          <span></span><i class="fas fa-star"></i><span></span>
+        </div>
+        <h2>Gastfreundschaft wie in <em>Neapel</em></h2>
+        <p>Seit 2005 bringen wir den Geschmack Sueditaliens nach Karlsruhe. Was als kleines Familienrestaurant begann, ist heute ein fester Bestandteil der Oststadt — bekannt für autentische Gerichte, eine herzliche Atmosphaere und eine Weinauswahl, die ihresgleichen sucht.</p>
+        <p>Unsere Rezepte stammen aus der Kueche unserer Grossmutter Lucia: handgerollte Pasta, hausgemachte Saucen aus San-Marzano-Tomaten und Mozzarella aus Kampanien. Jeder Teller erzaehlt eine Geschichte.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <i class="fas fa-award"></i>
+            <span>Regionale und importierte italienische Produkte</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-award"></i>
+            <span>Handgemachte Pasta taeglich frisch zubereitet</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-award"></i>
+            <span>Holzbefeuerter Steinofen aus Neapel</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-award"></i>
+            <span>Grosse Sonnenterrasse für warme Abende</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========== MENU ========== -->
+  <section class="menu" id="menu">
+    <div class="section-header">
+      <div class="section-subtitle">La Nostra Carta</div>
+      <h2>Unsere Speisekarte</h2>
+      <p>Fuer jeden Geschmack das Richtige — von hausgemachten Antipasti bis zum perfekten Tiramisu.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-category="antipasti"><i class="fas fa-plate-wheat"></i> Antipasti</button>
+      <button class="menu-tab" data-category="pasta"><i class="fas fa-wheat-awn"></i> Pasta</button>
+      <button class="menu-tab" data-category="pizza"><i class="fas fa-pizza-slice"></i> Pizza</button>
+      <button class="menu-tab" data-category="dolci"><i class="fas fa-ice-cream"></i> Dolce</button>
+    </div>
+
+    <!-- ANTIPASTI -->
+    <div class="menu-category active" id="cat-antipasti">
+      <div class="menu-category-title">Vorspeisen &amp; Antipasti</div>
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Bruschetta al Pomodoro</span>
+            <span class="menu-item-price">&euro; 6,50</span>
+          </div>
+          <p class="menu-item-desc">Gerostetes Ciabatta mit frischen Tomaten, Knoblauch, Basilikum und bestem Olivenoel aus der Toskana</p>
+          <span class="menu-item-tag tag-popular">Beliebt</span>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Burrata con Prosciutto</span>
+            <span class="menu-item-price">&euro; 11,90</span>
+          </div>
+          <p class="menu-item-desc">Cremige Burrata mit luftgetrocknetem Parmaschinken, Rucola und Cherrytomaten auf gerilltem Brot</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Antipasto Misto</span>
+            <span class="menu-item-price">&euro; 14,50</span>
+          </div>
+          <p class="menu-item-desc">Gemischte Vorspeisenplatte mit Prosciutto, Salami, Mozzarella di Bufala, Oliven, gegrilltem Gemuese und Focaccia</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Carpaccio di Manzo</span>
+            <span class="menu-item-price">&euro; 12,50</span>
+          </div>
+          <p class="menu-item-desc">Hauchduenn geschnittenes Rindercarpaccio mit Parmesan, Kapern, Rucola und Trueffeloe</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Arancini al Ragu</span>
+            <span class="menu-item-price">&euro; 8,90</span>
+          </div>
+          <p class="menu-item-desc">Knusprige Reisbaelle gefuellt mit Ragoe alla Bolognese, serviert mit hausgemachter Aioli</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Melanzane alla Parmigiana</span>
+            <span class="menu-item-price">&euro; 9,50</span>
+          </div>
+          <p class="menu-item-desc">Geschichtete Auberginen mit Tomatensauce, Mozzarella und Parmesan, überbacken im Steinofen</p>
+          <span class="menu-item-tag tag-veggie">Vegetarisch</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASTA -->
+    <div class="menu-category" id="cat-pasta">
+      <div class="menu-category-title">Hausgemachte Pasta</div>
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Tagliatelle al Ragoe</span>
+            <span class="menu-item-price">&euro; 14,90</span>
+          </div>
+          <p class="menu-item-desc">Hausgemachte Tagliatelle mit langsam gegartem Bolognese-Ragoe aus Rind- und Schweinefleisch</p>
+          <span class="menu-item-tag tag-popular">Klassiker</span>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Spaghetti alle Vongole</span>
+            <span class="menu-item-price">&euro; 16,50</span>
+          </div>
+          <p class="menu-item-desc">Spaghetti mit frischen Venusmuscheln, Weisswein und Knoblauch, leicht pikant</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Ravioli Ricotta e Spinaci</span>
+            <span class="menu-item-price">&euro; 13,90</span>
+          </div>
+          <p class="menu-item-desc">Handgefuellte Ravioli mit Ricotta und Spinat in brauner Butter mit Salbei</p>
+          <span class="menu-item-tag tag-veggie">Vegetarisch</span>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Penne all'Arrabbiata</span>
+            <span class="menu-item-price">&euro; 11,50</span>
+          </div>
+          <p class="menu-item-desc">Scharfe Tomatensauce mit viel Knoblauch und Peperoncino, ein Kuechenklassiker aus Roma</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Rigatoni Amatriciana</span>
+            <span class="menu-item-price">&euro; 14,50</span>
+          </div>
+          <p class="menu-item-desc">Mit Guanciale, Pecorino Romano und San-Marzano-Tomaten — das Original aus dem Latium</p>
+          <span class="menu-item-tag tag-chef">Chefkueche</span>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Pappardelle al Salmone</span>
+            <span class="menu-item-price">&euro; 17,90</span>
+          </div>
+          <p class="menu-item-desc">Breite Pappardelle mit Lachs in Zitronen-Sahne-Sauce und frischem Dill</p>
+          <span class="menu-item-tag tag-new">Neu</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="menu-category" id="cat-pizza">
+      <div class="menu-category-title">Pizza aus dem Steinofen</div>
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Margherita</span>
+            <span class="menu-item-price">&euro; 10,50</span>
+          </div>
+          <p class="menu-item-desc">San-Marzano-Tomaten, Fiordilatte-Mozzarella und frisches Basilikum — die Koeningin unter den Pizzen</p>
+          <span class="menu-item-tag tag-popular">Der Klassiker</span>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Marinara</span>
+            <span class="menu-item-price">&euro; 8,90</span>
+          </div>
+          <p class="menu-item-desc">Tomatensauce, Knoblauch, Oregano und Olivenoel — die urspruengliche Pizza Neapels</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Quattro Formaggi</span>
+            <span class="menu-item-price">&euro; 14,50</span>
+          </div>
+          <p class="menu-item-desc">Mozzarella, Gorgonzola, Parmesan und Pecorino — ein Traum für Kaesliebhaber</p>
+          <span class="menu-item-tag tag-veggie">Vegetarisch</span>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Diavola</span>
+            <span class="menu-item-price">&euro; 13,50</span>
+          </div>
+          <p class="menu-item-desc">Pizza mit scharfer Salami, Peperoni, Mozzarella und Chilioel für Mutige</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Prosciutto e Funghi</span>
+            <span class="menu-item-price">&euro; 13,90</span>
+          </div>
+          <p class="menu-item-desc">Schinken und frische Champignons auf Mozzarella-Tomatengrundlage</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Oststadt Pizza Speciale</span>
+            <span class="menu-item-price">&euro; 16,90</span>
+          </div>
+          <p class="menu-item-desc">Bufala, Truesffel, Rucola, Parmesan-Spane und getrocknete Tomaten — unsere Signatur-Pizza</p>
+          <span class="menu-item-tag tag-chef">Chefkueche</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOLCI -->
+    <div class="menu-category" id="cat-dolci">
+      <div class="menu-category-title">Dolci &amp; Dessert</div>
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Tiramisu della Casa</span>
+            <span class="menu-item-price">&euro; 7,50</span>
+          </div>
+          <p class="menu-item-desc">Nach dem Originalrezept unserer Nonna Lucia — cremig, stark und unwiderstehlich</p>
+          <span class="menu-item-tag tag-chef">Must try</span>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Panna Cotta ai Frutti di Bosco</span>
+            <span class="menu-item-price">&euro; 6,90</span>
+          </div>
+          <p class="menu-item-desc">Samtweiche Vanille-Panna-Cotta mit Beerensauce aus der Region</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Cannoli Siciliani</span>
+            <span class="menu-item-price">&euro; 6,50</span>
+          </div>
+          <p class="menu-item-desc">Knusprige Gebackhuellen gefuellt mit Ricotta-Creme, Pistazien und kandierten Orangen</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Affogato al Caffe</span>
+            <span class="menu-item-price">&euro; 5,50</span>
+          </div>
+          <p class="menu-item-desc">Vanille-Gelato übergossen mit frisch gebraehtem italienischem Espresso</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Torta Caprese</span>
+            <span class="menu-item-price">&euro; 7,90</span>
+          </div>
+          <p class="menu-item-desc">Saftiger Schokoladenkuchen aus Mandeln und Zartbitterschokolade mit einer Kugel Gelato</p>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Sorbetti del Giorno</span>
+            <span class="menu-item-price">&euro; 4,90</span>
+          </div>
+          <p class="menu-item-desc">Hausgemachtes Sorbet — fragen Sie nach der Tagesauswahl (Zitrone, Mango oder Himbeere)</p>
+          <span class="menu-item-tag tag-veggie">Vegan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========== HOURS ========== -->
+  <section class="hours" id="hours">
+    <div class="hours-content">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <div class="section-subtitle">Quando Siamo Aperti</div>
+        <h2>Oeffnungszeiten</h2>
+      </div>
+      <table class="hours-table reveal">
+        <tr>
+          <td>Montag</td>
+          <td>Ruhetag</td>
+        </tr>
+        <tr>
+          <td>Dienstag</td>
+          <td>17:00 &mdash; 22:00 Uhr</td>
+        </tr>
+        <tr>
+          <td>Mittwoch</td>
+          <td>17:00 &mdash; 22:00 Uhr</td>
+        </tr>
+        <tr>
+          <td>Donnerstag</td>
+          <td>17:00 &mdash; 22:00 Uhr</td>
+        </tr>
+        <tr>
+          <td>Freitag</td>
+          <td>12:00 &mdash; 23:00 Uhr</td>
+        </tr>
+        <tr>
+          <td>Samstag</td>
+          <td>12:00 &mdash; 23:00 Uhr</td>
+        </tr>
+        <tr>
+          <td>Sonntag</td>
+          <td>12:00 &mdash; 21:30 Uhr</td>
+        </tr>
+      </table>
+      <p class="hours-note reveal">An Feiertagen gelten ggf. abweichende Oeffnungszeiten. Bitte rufen Sie uns vorher an.</p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========== CONTACT CTA ========== -->
+  <section class="contact-cta" id="contact">
+    <div class="contact-content reveal">
+      <div class="ornoament">
+        <span></span><i class="fas fa-star"></i><span></span>
+      </div>
+      <div class="section-subtitle">Prenotazioni</div>
+      <h2>Reservieren Sie Ihren Tisch</h2>
+      <p>Ob zu zweit, mit der Familie oder für eine Feier — wir freuen uns auf Sie. Rufen Sie uns einfach an oder kommen Sie direkt vorbei.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <i class="fas fa-phone-alt"></i>
+          <span>0721 XXXXXXX</span>
+          <small>Mo-Sa erreichbar</small>
+        </div>
+        <div class="contact-detail">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Rintheimer Strasse 2</span>
+          <small>76131 Karlsruhe</small>
+        </div>
+        <div class="contact-detail">
+          <i class="fas fa-envelope"></i>
+          <span>info@pizzahaus-oststadt.de</span>
+          <small>Fuer schriftliche Anfragen</small>
+        </div>
+      </div>
+      <a href="tel:+49721XXXXXXX" class="btn btn-oro btn-pulse"><i class="fas fa-phone-alt"></i> Jetzt Tisch reservieren</a>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="nav-brand">
+          Pizzahaus Oststadt
+          <span class="brand-sub">Ristorante &middot; Pizzeria</span>
+        </a>
+        <p>Seit 2005 bringen wir ein Stueck Italien nach Karlsruhe. Authentische italienische Kueche in gemuetlicher Atmosphaere im Herzen der Oststadt.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#about">Über uns</a></li>
+          <li><a href="#menu">Speisekarte</a></li>
+          <li><a href="#hours">Oeffnungszeiten</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul class="footer-links">
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutzerklaerung</a></li>
+        </ul>
+        <h4 style="margin-top: 1.5rem;">Folgen Sie uns</h4>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+          <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+          <li><a href="#"><i class="fab fa-google"></i> Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ristorante Pizzahaus Oststadt. Alle Rechte vorbehalten.</span>
+      <a href="#">Impressum</a>
+    </div>
+  </footer>
+
+  <!-- ========== SCROLL TOP ========== -->
+  <button class="scroll-top" id="scrollTop" aria-label="Nach oben scrollen">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // Navbar scroll behavior
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      const icon = navToggle.querySelector('i');
+      icon.className = navLinks.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.querySelector('i').className = 'fas fa-bars';
+      });
+    });
+
+    // Scroll reveal observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Menu tabs
+    const menuTabs = document.querySelectorAll('.menu-tab');
+    const menuCategories = document.querySelectorAll('.menu-category');
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const catId = 'cat-' + tab.getAttribute('data-category');
+        // Remove active from all tabs
+        menuTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        // Show matching category, hide others
+        menuCategories.forEach(cat => {
+          cat.classList.remove('active');
+          cat.style.animation = 'none';
+        });
+        const activeCat = document.getElementById(catId);
+        if (activeCat) {
+          activeCat.classList.add('active');
+          // Trigger reflow for animation
+          void activeCat.offsetWidth;
+          activeCat.style.animation = '';
+        }
+        // Re-trigger reveal for items in active category
+        activeCat.querySelectorAll('.reject').forEach(item => {
+          item.classList.remove('active');
+          void item.offsetWidth;
+          revealObserver.observe(item);
+        });
+      });
+    });
+
+    // Scroll-to-top button
+    const scrollTopBtn = document.getElementById('scrollTop');
+    const heroObserver = new IntersectionObserver((entries) => {
+      scrollTopBtn.classList.toggle('visible', !entries[0].isIntersecting);
+    }, { threshold: 0 });
+    heroObserver.observe(document.getElementById('hero'));
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Staggered animation for menu items
+    document.querySelectorAll('.menu-grid .menu-item').forEach((item, i) => {
+      item.style.transitionDelay = (i * 0.08) + 's';
+    });
+  </script>
+</body>
+</html>
